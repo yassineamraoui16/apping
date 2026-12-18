@@ -3,38 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#F4F1EA">
-  <title>VECTRA — Cuaderno de Cálculo</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#14202b">
+  <title>VECTRA — Cálculo en obra</title>
   <style>
     :root {
-      --paper: #F4F1EA;
-      --sheet: #FCFBF7;
-      --ink: #1C1C1A;
-      --ink-soft: #54524C;
-      --rule: #C9C3B8;
-      --rule-light: #E2DDD2;
-      --pencil: #A63429;
-      --ok-ink: #1E5631;
-      --ok-bg: #EBF2EC;
-      --err-bg: #F7ECEB;
+      --bg: #eff1f4;
+      --surface: #ffffff;
+      --ink: #14202b;
+      --muted: #5c6b7a;
+      --border: #d4dce3;
+      --primary: #14202b;
+      --accent: #c84b18;
+      --accent-soft: #fdf0ea;
+      --ok-bg: #e6f4ea;
+      --ok-ink: #137333;
+      --warn-bg: #fef7e0;
+      --warn-ink: #b06000;
+      --err-bg: #fce8e6;
+      --err-ink: #c5221f;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      padding: 0 0 40px 0;
-      background: var(--paper);
+      padding: 0 0 28px 0;
+      background: var(--bg);
       color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 14px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
 
-    /* CABECERA TIPO CAJETÍN */
     header {
-      border-bottom: 2px solid var(--ink);
-      background: var(--paper);
+      background: var(--primary);
+      color: #ffffff;
       padding: 12px 16px;
       display: flex;
       justify-content: space-between;
@@ -43,507 +47,1662 @@
       top: 0;
       z-index: 20;
     }
-    .hdr-left { display: flex; align-items: center; gap: 10px; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .vectra-logo { width: 26px; height: 26px; flex-shrink: 0; }
     .btn-back {
-      background: transparent;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      padding: 4px 9px;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 11px;
-      font-weight: 700;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #ffffff;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
       display: none;
     }
-    .brand {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-    .brand-tag {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 10px;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      border: 1px solid var(--rule);
-      padding: 2px 6px;
-    }
+    .brand-title { display: flex; align-items: baseline; gap: 8px; }
+    header h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.08em; }
+    header span.brand-sub { font-size: 11px; color: #9fb0c0; }
 
-    .wrap { max-width: 660px; margin: 0 auto; padding: 18px 16px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
     .view { display: none; }
-    .view.active { display: block; }
+    .view.active { display: block; animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* PORTADA: ÍNDICE DE CUADERNO */
-    .cover-meta {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 11px;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 6px;
-    }
-    .cover-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 28px;
-      font-weight: 700;
-      line-height: 1.15;
-      margin: 0 0 8px 0;
-    }
-    .cover-lead {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      color: var(--ink-soft);
-      font-size: 14px;
-      margin: 0 0 22px 0;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .index-list { border-top: 1px solid var(--rule); }
-    .index-item {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--rule);
-      padding: 15px 4px;
-      display: grid;
-      grid-template-columns: 38px 1fr auto;
-      gap: 10px;
-      align-items: baseline;
-      text-align: left;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .index-item:active { background: rgba(28, 28, 26, 0.04); }
-    .idx-num {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--pencil);
-    }
-    .idx-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-    .idx-desc { font-size: 12.5px; color: var(--ink-soft); }
-    .idx-status {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-soft);
-      border-bottom: 1px dotted var(--rule);
-    }
-    .idx-status.live { color: var(--ok-ink); font-weight: 700; border-bottom-color: var(--ok-ink); }
-
-    /* HOJA DE CÁLCULO / PILARES */
-    .sheet {
-      background: var(--sheet);
-      border: 1px solid var(--rule);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .sheet-head {
+    /* MENÚ PRINCIPAL LIMPIO Y DINÁMICO */
+    .menu-stack {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-    .sheet-head h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      margin: 0;
-    }
-    .sheet-head span {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 10px;
-      color: var(--pencil);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* CAJETÍN EDITABLE DE OBRA */
-    .cajetin {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      border: 1px solid var(--ink);
-      background: var(--sheet);
-      margin-bottom: 16px;
-    }
-    .caj-cell {
-      padding: 6px 8px;
-      border-right: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-    .caj-cell:nth-child(2n) { border-right: none; }
-    .caj-cell:nth-last-child(-n+2) { border-bottom: none; }
-    .caj-cell label {
-      display: block;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 9.5px;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      letter-spacing: 0.06em;
-    }
-    .caj-cell input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink);
-      padding: 2px 0 0 0;
-    }
-    .caj-cell input:focus { outline: none; color: var(--pencil); }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
-
-    .field { margin-bottom: 12px; }
-    .field label {
-      display: block;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 10.5px;
-      color: var(--ink-soft);
-      margin-bottom: 3px;
-    }
-    .field input, .field select {
-      width: 100%;
-      padding: 6px 4px;
-      border: none;
-      border-bottom: 1px solid var(--ink);
-      border-radius: 0;
-      background: transparent;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-bottom: 2px solid var(--pencil);
-    }
-
-    .btn-exec {
-      width: 100%;
-      background: var(--ink);
-      color: var(--paper);
-      border: 1px solid var(--ink);
-      padding: 12px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-    }
-    .btn-exec:active { background: var(--pencil); border-color: var(--pencil); }
-
-    /* TABLA DE RESULTADOS ESTILO HOJA */
-    table.ledger {
-      width: 100%;
-      border-collapse: collapse;
-      font-variant-numeric: tabular-nums;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    table.ledger td {
-      padding: 7px 4px;
-      border-bottom: 1px dotted var(--rule);
-      font-size: 13px;
+    .nav-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
     }
-    table.ledger td.lbl { color: var(--ink-soft); }
-    table.ledger td.val {
-      text-align: right;
-      font-family: "Courier New", Courier, monospace;
+    .nav-card:active { transform: scale(0.99); border-color: var(--accent); background: #fafbfc; }
+    .nav-card.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .nav-card.primary .nc-desc { color: #b7c5d2; }
+    .nav-card.primary .nc-arrow { color: #f39c73; }
+    .nc-title { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+    .nc-desc { font-size: 12px; color: var(--muted); }
+    .nc-arrow { font-size: 18px; color: var(--muted); margin-left: 12px; font-weight: 400; }
+
+    .menu-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .tool-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .tool-tile:active { transform: scale(0.985); border-color: var(--accent); background: #fafbfc; }
+    .tt-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .tt-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* PANELES INTERIORES */
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .box-title {
+      padding: 9px 12px;
+      background: #f5f7f9;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
       font-weight: 700;
       color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
+    .box-body { padding: 12px; }
 
-    .stamp {
-      display: inline-block;
-      padding: 5px 10px;
-      border: 1.5px solid var(--ok-ink);
-      color: var(--ok-ink);
-      background: var(--ok-bg);
-      font-family: "Courier New", Courier, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 4px;
+    .mat-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--primary);
+      margin-bottom: 12px;
     }
-    .stamp.err { border-color: var(--pencil); color: var(--pencil); background: var(--err-bg); }
-
-    /* MEMORIA TIPO FOLIO A4 CON MARGEN ROJO */
-    .folio {
-      background: var(--sheet);
-      border: 1px solid var(--rule);
-      border-left: 3px solid var(--pencil);
-      padding: 18px 16px 18px 18px;
-      margin-top: 12px;
-    }
-    .folio h3 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 15px;
-      margin: 0 0 10px 0;
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 4px;
-    }
-    .folio p {
-      font-family: Georgia, "Times New Roman", serif;
+    .mat-switch button {
+      background: #ffffff;
+      color: var(--primary);
+      border: none;
+      padding: 8px;
       font-size: 13px;
-      margin: 0 0 8px 0;
-      color: #2A2926;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .eq {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 11.5px;
-      background: var(--paper);
-      border-left: 2px solid var(--ink);
-      padding: 6px 8px;
-      margin: 6px 0 12px 0;
-      color: var(--ink);
-    }
-    .cite {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 10.5px;
-      color: var(--pencil);
-      font-weight: 700;
-    }
+    .mat-switch button.active { background: var(--primary); color: #ffffff; }
 
-    .foot-note {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 11.5px;
-      color: var(--ink-soft);
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 7px 8px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+
+    /* BARRA HERRAMIENTAS REJILLA 2D */
+    .tool-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+    .t-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
       text-align: center;
-      margin-top: 24px;
-      padding-top: 12px;
-      border-top: 1px solid var(--rule);
     }
+    .t-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    .view-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: #f5f7f9;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn.active { background: var(--primary); color: #ffffff; }
+
+    .legend-bar {
+      display: flex;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 6px 0 2px 0;
+      align-items: center;
+    }
+    .leg-dot { display: inline-block; width: 10px; height: 4px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+
+    .preset-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .p-btn {
+      background: #f5f7f9;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .p-btn:active { background: #e3e8ee; }
+    .canvas-hint { font-size: 11.5px; color: var(--muted); margin: 4px 0 8px 0; }
+    #frame-svg {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      touch-action: manipulation;
+      user-select: none;
+      cursor: crosshair;
+    }
+
+    .profile-picker-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+    .profile-picker-bar .pp-info strong { display: block; color: var(--ink); font-size: 13px; }
+    .profile-picker-bar .pp-info span { font-size: 11px; color: var(--muted); }
+    .btn-pick {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* MODAL PERFILES */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 32, 43, 0.58);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      border-top: 2px solid var(--accent);
+    }
+    .modal-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f5f7f9;
+    }
+    .modal-head strong { font-size: 14px; }
+    .modal-close {
+      background: none;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-body { overflow-y: auto; padding: 10px 12px 18px 12px; }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-table th, table.data-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #e4e7eb;
+      text-align: left;
+    }
+    table.data-table th { font-size: 11px; color: var(--muted); background: #f5f7f9; }
+    .custom-row { background: var(--accent-soft); }
+    .custom-row input { width: 100%; padding: 6px; border: 1px solid var(--border); font-size: 13px; }
+
+    table.load-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 13px; }
+    table.load-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--border);
+      background: #f9fafb;
+    }
+    table.load-table td { padding: 4px; border-bottom: 1px solid #e4e7eb; }
+    table.load-table input { width: 100%; padding: 6px; border: 1px solid var(--border); font-size: 13px; }
+
+    .check-line { display: flex; align-items: flex-start; gap: 8px; margin: 8px 0; font-size: 12px; }
+    .check-line input { margin-top: 2px; }
+
+    .btn-calc {
+      width: 100%;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-calc:active { background: #a33c12; }
+
+    .btn-small {
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .res-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .res-table td { padding: 8px 10px; border-bottom: 1px solid #e4e7eb; }
+    .res-table td.lbl { color: var(--muted); }
+    .res-table td.val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .verdict {
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+    }
+    .verdict.ok { background: var(--ok-bg); color: var(--ok-ink); }
+    .verdict.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .verdict.err { background: var(--err-bg); color: var(--err-ink); }
+
+    /* MEMORIA LIMPIA (SIN CAJAS NI BADGES) */
+    .mem-block {
+      padding: 12px 0;
+      border-bottom: 1px solid #e4e7eb;
+    }
+    .mem-block:first-child { padding-top: 2px; }
+    .mem-block:last-child { border-bottom: none; padding-bottom: 2px; }
+    .mem-block h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mem-block h3 span {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .mem-line {
+      font-size: 13px;
+      color: #25323f;
+      margin: 3px 0;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+    .mem-eq {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12px;
+      color: var(--ink);
+      margin: 4px 0 6px 0;
+      padding-left: 10px;
+      border-left: 2px solid #d4dce3;
+    }
+    .mem-ok { color: #137333; font-weight: 700; }
+    .mem-err { color: #c5221f; font-weight: 700; }
+
+    .diagram-wrap {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 6px;
+      margin-bottom: 12px;
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .chart-caption { font-size: 11px; color: var(--muted); font-weight: 700; margin: 6px 0 4px 4px; }
+
+    .legal { font-size: 11px; color: var(--muted); text-align: center; margin: 18px 0 4px 0; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="hdr-left">
-    <button id="btn-back" class="btn-back" onclick="openView('menu')">← ÍNDICE</button>
-    <div class="brand">VECTRA</div>
+  <div class="header-left">
+    <button id="btn-back" class="btn-back" onclick="openView('menu', 'VECTRA')">← Inicio</button>
+    <svg class="vectra-logo" viewBox="0 0 32 32" fill="none">
+      <rect width="32" height="32" rx="4" fill="#1e2f3f"/>
+      <path d="M7 9L16 24L25 9" stroke="#ffffff" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <path d="M16 10L20.5 17.5" stroke="#c84b18" stroke-width="2.5" stroke-linecap="square"/>
+      <circle cx="16" cy="24" r="2" fill="#c84b18"/>
+    </svg>
+    <div class="brand-title">
+      <h1 id="header-title">VECTRA</h1>
+      <span id="header-sub" class="brand-sub">Cálculo en obra</span>
+    </div>
   </div>
-  <span class="brand-tag">Prueba visual · CTE / CE</span>
 </header>
 
 <div class="wrap">
 
-  <!-- PORTADA: ÍNDICE DE CUADERNO -->
+  <!-- MENÚ PRINCIPAL -->
   <section id="view-menu" class="view active">
-    <div class="cover-meta">Cuaderno de cálculo · Obra y estudio</div>
-    <h1 class="cover-title">Predimensionado estructural y memoria justificativa</h1>
-    <p class="cover-lead">
-      Herramienta de consulta rápida conforme al Código Técnico de la Edificación (DB-SE-AE, DB-SE-C) y el Código Estructural.
-    </p>
-
-    <div class="index-list">
-      <button class="index-item" onclick="alert('En esta prueba visual solo está maquetado el apartado 03 (Pilares y Zapatas).')">
-        <div class="idx-num">01</div>
+    <div class="menu-stack">
+      <button class="nav-card primary" onclick="openView('porticos', 'Pórticos y Cerchas 2D')">
         <div>
-          <div class="idx-title">Pórticos y cerchas 2D</div>
-          <div class="idx-desc">Método matricial, cargas Px/Py, apoyos y axiles</div>
+          <div class="nc-title">Pórticos y Cerchas 2D</div>
+          <div class="nc-desc">Rejilla táctil, cargas Px/Py, reacciones y axiles</div>
         </div>
-        <div class="idx-status">En v2.2</div>
+        <span class="nc-arrow">›</span>
       </button>
 
-      <button class="index-item" onclick="alert('En esta prueba visual solo está maquetado el apartado 03 (Pilares y Zapatas).')">
-        <div class="idx-num">02</div>
+      <button class="nav-card" onclick="openView('vigas', 'Vigas 1D')">
         <div>
-          <div class="idx-title">Vigas isostáticas e hiperestáticas</div>
-          <div class="idx-desc">Cortante, flector y flecha en acero laminado o HA</div>
+          <div class="nc-title">Vigas 1D</div>
+          <div class="nc-desc">Acero, hormigón, cargas parciales y leyes V / M / f</div>
         </div>
-        <div class="idx-status">En v2.2</div>
+        <span class="nc-arrow">›</span>
       </button>
 
-      <button class="index-item" onclick="openView('pilares')">
-        <div class="idx-num">03</div>
+      <button class="nav-card" onclick="openView('pilares', 'Pilares y Zapatas')">
         <div>
-          <div class="idx-title">Pilares y zapatas aisladas</div>
-          <div class="idx-desc">Bajada de cargas, tensión en terreno y memoria CTE</div>
+          <div class="nc-title">Pilares y Zapatas</div>
+          <div class="nc-desc">Bajada, parrilla comercial, planos y memoria CTE / CE</div>
         </div>
-        <div class="idx-status live">Ver prueba →</div>
-      </button>
-
-      <button class="index-item" onclick="alert('En esta prueba visual solo está maquetado el apartado 03 (Pilares y Zapatas).')">
-        <div class="idx-num">04</div>
-        <div>
-          <div class="idx-title">Cubicación y mermas</div>
-          <div class="idx-desc">Volumen de hormigón, número de cubas y pesos</div>
-        </div>
-        <div class="idx-status">En v2.2</div>
-      </button>
-
-      <button class="index-item" onclick="alert('En esta prueba visual solo está maquetado el apartado 03 (Pilares y Zapatas).')">
-        <div class="idx-num">05</div>
-        <div>
-          <div class="idx-title">Conversión de tensiones</div>
-          <div class="idx-desc">MPa, kN/m², kg/cm² y bar</div>
-        </div>
-        <div class="idx-status">En v2.2</div>
+        <span class="nc-arrow">›</span>
       </button>
     </div>
 
-    <div class="foot-note">
-      Maqueta conceptual de estilo humano (papel técnico, serif editorial y monoespaciada de cálculo).
+    <div class="menu-grid-2">
+      <button class="tool-tile" onclick="openView('cubicar', 'Cubicación')">
+        <div class="tt-title">Cubicación</div>
+        <div class="tt-sub">m³, merma, cubas y peso</div>
+      </button>
+
+      <button class="tool-tile" onclick="openView('unidades', 'Unidades')">
+        <div class="tt-title">Unidades</div>
+        <div class="tt-sub">MPa, kN/m², kg/cm² y bar</div>
+      </button>
     </div>
   </section>
 
-  <!-- APARTADO 03: PILARES Y ZAPATAS -->
-  <section id="view-pilares" class="view">
-
-    <div class="cajetin">
-      <div class="caj-cell">
-        <label>Proyecto / Obra</label>
-        <input type="text" id="ref-obra" value="Nave industrial — Lleida">
+  <!-- VISTA 0: PÓRTICOS Y CERCHAS 2D (SNAP-TO-GRID) -->
+  <section id="view-porticos" class="view">
+    <div class="box">
+      <div class="box-title">
+        <span>Lienzo táctil (1 celda = 1,0 m)</span>
+        <span id="frame-status">Listo</span>
       </div>
-      <div class="caj-cell">
-        <label>Elemento</label>
-        <input type="text" id="ref-elem" value="Pilar P-04 / Z-04">
-      </div>
-      <div class="caj-cell">
-        <label>Normativa</label>
-        <input type="text" value="CTE DB-SE · CE">
-      </div>
-      <div class="caj-cell">
-        <label>Fecha</label>
-        <input type="text" id="ref-fecha" value="18/12/2026">
-      </div>
-    </div>
-
-    <div class="sheet">
-      <div class="sheet-head">
-        <h2>03.1 · Acciones y sección</h2>
-        <span>Datos de entrada</span>
-      </div>
-      <div class="grid-3">
-        <div class="field"><label>G perm. (kN)</label><input type="number" id="p-G" value="450" step="10"></div>
-        <div class="field"><label>Q sobrec. (kN)</label><input type="number" id="p-Q" value="180" step="10"></div>
-        <div class="field"><label>σ adm (kN/m²)</label><input type="number" id="ter-sadm" value="200" step="10"></div>
-      </div>
-      <div class="grid-3">
-        <div class="field"><label>Ancho b (cm)</label><input type="number" id="col-b" value="30" step="5"></div>
-        <div class="field"><label>Canto h (cm)</label><input type="number" id="col-h" value="30" step="5"></div>
+      <div class="box-body">
+        <div class="tool-bar">
+          <button class="t-btn active" id="tb-bar" onclick="setFrameTool('bar')">+ Barra</button>
+          <button class="t-btn" id="tb-sup" onclick="setFrameTool('sup')">Apoyo</button>
+          <button class="t-btn" id="tb-load" onclick="setFrameTool('load')">Carga P</button>
+          <button class="t-btn" id="tb-del" onclick="setFrameTool('del')">Borrar</button>
+        </div>
+        <div class="preset-bar">
+          <button class="p-btn" onclick="cargarPlantilla('triangulo')">Triángulo</button>
+          <button class="p-btn" onclick="cargarPlantilla('portico')">Pórtico 2 aguas</button>
+          <button class="p-btn" onclick="cargarPlantilla('mensula')">Ménsula</button>
+          <button class="p-btn" onclick="limpiarFrame()" style="color:#c5221f;">Limpiar</button>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Px (kN, - izq.)</label><input type="number" id="f-Px" value="-2" step="1"></div>
+          <div class="field"><label>Py (kN, - abajo)</label><input type="number" id="f-Py" value="0" step="1"></div>
+          <div class="field">
+            <label>Uniones</label>
+            <select id="f-union">
+              <option value="rigido">Nudos rígidos</option>
+              <option value="articulado" selected>Articulados (cercha)</option>
+            </select>
+          </div>
+        </div>
         <div class="field">
-          <label>Hormigón</label>
-          <select id="col-ha">
-            <option value="25">HA-25</option>
-            <option value="30" selected>HA-30</option>
-            <option value="35">HA-35</option>
+          <label>Perfil / Rigidez</label>
+          <select id="f-prof">
+            <option value="200">IPE 200 (E=210 GPa, A=28,5 cm²)</option>
+            <option value="240">IPE 240 (E=210 GPa, A=39,1 cm²)</option>
+            <option value="300">IPE 300 (E=210 GPa, A=53,8 cm²)</option>
+            <option value="160">HEB 160 (E=210 GPa, A=54,3 cm²)</option>
+            <option value="ej100">Clase (EA = 100 kN)</option>
           </select>
         </div>
-      </div>
-      <button class="btn-exec" onclick="emitir()">Emitir comprobación</button>
-    </div>
 
-    <div id="salida" style="display:none;">
-      <div class="sheet">
-        <div class="sheet-head">
-          <h2>03.2 · Cuadro de resultados</h2>
-          <span id="out-ref">—</span>
+        <div class="view-controls">
+          <div class="seg-group" aria-label="Etiquetas">
+            <button type="button" class="seg-btn" id="lbl-none" onclick="setLabelMode('none')">Limpia</button>
+            <button type="button" class="seg-btn active" id="lbl-id" onclick="setLabelMode('id')">ID</button>
+            <button type="button" class="seg-btn" id="lbl-val" onclick="setLabelMode('val')">Valores</button>
+          </div>
+          <div class="seg-group" aria-label="Encuadre">
+            <button type="button" class="seg-btn active" id="zoom-grid" onclick="setZoomMode('grid')">Rejilla</button>
+            <button type="button" class="seg-btn" id="zoom-fit" onclick="setZoomMode('fit')">Encuadrar</button>
+          </div>
         </div>
-        <table class="ledger">
-          <tr><td class="lbl">Axil de servicio (G + Q)</td><td class="val" id="r-nserv">—</td></tr>
-          <tr><td class="lbl">Axil de cálculo (1,35·G + 1,50·Q)</td><td class="val" id="r-ned">—</td></tr>
-          <tr><td class="lbl">Zapata propuesta (a × b × h)</td><td class="val" id="r-zap">—</td></tr>
-          <tr><td class="lbl">Tensión máxima en terreno (σ)</td><td class="val" id="r-sig">—</td></tr>
-          <tr><td class="lbl">Armadura mínima pilar (B 500 S)</td><td class="val" id="r-as">—</td></tr>
-        </table>
-        <div id="r-stamp" class="stamp">CUMPLE COMPROBACIÓN</div>
-      </div>
 
-      <div class="folio" id="r-folio"></div>
+        <p class="canvas-hint" id="frame-hint">Toca un punto de la rejilla y luego otro para añadir una barra clavada a 0°, 45° o 90°.</p>
+        <svg id="frame-svg" viewBox="0 0 600 360" onclick="clickLienzo(evt)"></svg>
+        <div class="legend-bar">
+          <span><span class="leg-dot" style="background:#1d4ed8;"></span>Tracción (+)</span>
+          <span><span class="leg-dot" style="background:#c5221f;"></span>Compresión (-)</span>
+          <span><span class="leg-dot" style="background:#7b8794;"></span>Neutra (0)</span>
+        </div>
+        <button class="btn-calc" onclick="resolverPortico()">Calcular reacciones, N, V y M</button>
+      </div>
     </div>
 
-    <div class="foot-note">
-      Cálculos orientativos de predimensionado. No sustituyen un proyecto visado.
+    <div class="box" id="f-res" style="display:none;">
+      <div class="box-title"><span>Resultados</span><span id="f-res-tag"></span></div>
+      <div class="box-body" style="padding:0;">
+        <table class="data-table" id="f-reac-tbl">
+          <thead><tr><th>Apoyo (Nudo)</th><th>Rx (kN)</th><th>Ry (kN)</th><th>M (kN·m)</th></tr></thead>
+          <tbody id="f-reac-body"></tbody>
+        </table>
+      </div>
+      <div class="box-title" style="border-top:1px solid var(--border);"><span>Esfuerzos máximos por barra (+ tracción, - compresión)</span></div>
+      <div class="box-body" style="padding:0;">
+        <table class="data-table">
+          <thead><tr><th>Barra</th><th>L (m)</th><th>N (kN)</th><th>|V|<sub>max</sub></th><th>|M|<sub>max</sub> (kN·m)</th></tr></thead>
+          <tbody id="f-bar-body"></tbody>
+        </table>
+      </div>
+      <div id="f-verdict" class="verdict ok">-</div>
     </div>
   </section>
 
+  <!-- VISTA 1: VIGAS 1D -->
+  <section id="view-vigas" class="view">
+    <div class="diagram-wrap">
+      <svg id="beam-svg" viewBox="0 0 600 185"></svg>
+    </div>
+
+    <div class="box">
+      <div class="box-title"><span>Geometría y material</span><span id="tag-mat">Acero</span></div>
+      <div class="box-body">
+        <div class="mat-switch">
+          <button id="btn-acero" class="active" onclick="setMaterial('acero')">Acero</button>
+          <button id="btn-hormigon" onclick="setMaterial('hormigon')">Hormigón</button>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Sustentación</label>
+            <select id="v-tipo" onchange="dibujar()">
+              <option value="biapoyada">Biapoyada</option>
+              <option value="biempotrada">Biempotrada</option>
+              <option value="voladizo">Voladizo (izq. empotrada)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Luz L (m)</label>
+            <input type="number" id="v-L" value="5" step="0.1" min="0.5" oninput="dibujar()">
+          </div>
+        </div>
+        <div id="sec-acero">
+          <div class="profile-picker-bar">
+            <div class="pp-info"><strong id="pp-label">IPE 200</strong><span id="pp-meta">Ix = 1943 cm⁴ · E = 210 GPa</span></div>
+            <button type="button" class="btn-pick" onclick="abrirModalPerfiles()">Elegir perfil...</button>
+          </div>
+          <input type="hidden" id="a-E" value="210">
+          <input type="hidden" id="a-I" value="1943">
+        </div>
+        <div id="sec-hormigon" style="display:none;">
+          <div class="field">
+            <label>Resistencia del hormigón (Ecm según CE)</label>
+            <select id="h-tipo">
+              <option value="27.3">HA-25 (Ecm = 27.3 GPa)</option>
+              <option value="28.6">HA-30 (Ecm = 28.6 GPa)</option>
+              <option value="29.8">HA-35 (Ecm = 29.8 GPa)</option>
+              <option value="31.0">HA-40 (Ecm = 31.0 GPa)</option>
+              <option value="32.0">HA-45 (Ecm = 32.0 GPa)</option>
+              <option value="33.0">HA-50 (Ecm = 33.0 GPa)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Ancho b (cm)</label><input type="number" id="h-b" value="30" step="5"></div>
+            <div class="field"><label>Canto h (cm)</label><input type="number" id="h-h" value="50" step="5"></div>
+          </div>
+          <label class="check-line"><input type="checkbox" id="h-pp" checked><span>Añadir el peso propio de la viga en toda su luz (b × h × 25 kN/m³)</span></label>
+          <label class="check-line"><input type="checkbox" id="h-fis" checked><span>Reducir inercia al 50% (0,5·Ib) para estimar fisuración en flecha</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title"><span>Cargas aplicadas (desde extremo izquierdo x = 0)</span></div>
+      <div class="box-body">
+        <div class="field">
+          <label><strong>Carga lineal parcial (tramo x₁ a x₂)</strong></label>
+          <div class="grid-3">
+            <div><label>q (kN/m)</label><input type="number" id="q-val" value="10" step="0.5" oninput="dibujar()"></div>
+            <div><label>Inicio x₁ (m)</label><input type="number" id="q-x1" value="3" step="0.1" min="0" oninput="dibujar()"></div>
+            <div><label>Fin x₂ (m)</label><input type="number" id="q-x2" value="5" step="0.1" min="0" oninput="dibujar()"></div>
+          </div>
+        </div>
+        <label style="display:block; font-size:12px; color:var(--muted); margin:10px 0 4px 0;"><strong>Cargas puntuales (3 filas)</strong></label>
+        <table class="load-table">
+          <thead><tr><th style="width:18%;">#</th><th style="width:41%;">Fuerza P (kN)</th><th style="width:41%;">Posición x (m)</th></tr></thead>
+          <tbody>
+            <tr><td>P1</td><td><input type="number" id="p1-v" value="15" step="1" oninput="dibujar()"></td><td><input type="number" id="p1-x" value="1.5" step="0.1" min="0" oninput="dibujar()"></td></tr>
+            <tr><td>P2</td><td><input type="number" id="p2-v" value="0" step="1" oninput="dibujar()"></td><td><input type="number" id="p2-x" value="2.5" step="0.1" min="0" oninput="dibujar()"></td></tr>
+            <tr><td>P3</td><td><input type="number" id="p3-v" value="0" step="1" oninput="dibujar()"></td><td><input type="number" id="p3-x" value="4.0" step="0.1" min="0" oninput="dibujar()"></td></tr>
+          </tbody>
+        </table>
+        <button class="btn-calc" onclick="calcularViga()">Calcular esfuerzos y flecha</button>
+      </div>
+    </div>
+
+    <div class="box" id="v-res" style="display:none;">
+      <div class="box-title"><span>Resultados</span><span id="r-info"></span></div>
+      <table class="res-table">
+        <tr><td class="lbl">Reacción izquierda (R<sub>A</sub>)</td><td class="val" id="r-RA">-</td></tr>
+        <tr><td class="lbl">Reacción derecha (R<sub>B</sub>)</td><td class="val" id="r-RB">-</td></tr>
+        <tr><td class="lbl">Cortante máximo (|V|<sub>max</sub>)</td><td class="val" id="r-V">-</td></tr>
+        <tr><td class="lbl">Momento positivo máx (M<sup>+</sup>)</td><td class="val" id="r-Mpos">-</td></tr>
+        <tr><td class="lbl">Momento negativo máx (M<sup>-</sup>)</td><td class="val" id="r-Mneg">-</td></tr>
+        <tr><td class="lbl">Flecha máxima (f<sub>max</sub>)</td><td class="val" id="r-f">-</td></tr>
+      </table>
+      <div id="r-verdict" class="verdict ok">-</div>
+    </div>
+
+    <div class="box" id="v-charts" style="display:none;">
+      <div class="box-title"><span>Leyes de esfuerzos y deformada</span></div>
+      <div class="box-body">
+        <div class="chart-caption">Cortante V(x) [kN]</div>
+        <svg id="svg-V" viewBox="0 0 600 120" style="border:1px solid #e4e7eb; margin-bottom:10px;"></svg>
+        <div class="chart-caption">Momento flector M(x) [kN·m] (positivo hacia abajo)</div>
+        <svg id="svg-M" viewBox="0 0 600 120" style="border:1px solid #e4e7eb; margin-bottom:10px;"></svg>
+        <div class="chart-caption">Deformada y(x) [mm]</div>
+        <svg id="svg-Y" viewBox="0 0 600 110" style="border:1px solid #e4e7eb;"></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISTA 2: PILARES -->
+  <section id="view-pilares" class="view">
+    <div class="box">
+      <div class="box-title"><span>1. Bajada de cargas</span></div>
+      <div class="box-body">
+        <div class="mat-switch">
+          <button id="btn-carga-dir" class="active" onclick="setModoCarga('directa')">Carga directa</button>
+          <button id="btn-carga-trib" onclick="setModoCarga('tributaria')">Área tributaria</button>
+        </div>
+        <div id="bloque-directa">
+          <div class="grid-3">
+            <div class="field"><label>G perm. (kN)</label><input type="number" id="p-G" value="450" step="10"></div>
+            <div class="field"><label>Q sobrec. (kN)</label><input type="number" id="p-Q" value="180" step="10"></div>
+            <div class="field"><label>Mx serv. (kN·m)</label><input type="number" id="p-M" value="0" step="5"></div>
+          </div>
+        </div>
+        <div id="bloque-tributaria" style="display:none;">
+          <div class="grid-2">
+            <div class="field"><label>Área tributaria (m²)</label><input type="number" id="t-area" value="25" step="1"></div>
+            <div class="field"><label>Nº de plantas</label><input type="number" id="t-plantas" value="3" step="1" min="1"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>G por planta (kN/m²)</label><input type="number" id="t-g" value="6.5" step="0.5"></div>
+            <div class="field"><label>Q por planta (kN/m²)</label><input type="number" id="t-q" value="2.0" step="0.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="box-title"><span>2. Pilar y terreno</span></div>
+      <div class="box-body">
+        <div class="grid-3">
+          <div class="field"><label>Ancho b (cm)</label><input type="number" id="col-b" value="30" step="5"></div>
+          <div class="field"><label>Canto h (cm)</label><input type="number" id="col-h" value="30" step="5"></div>
+          <div class="field"><label>Altura H (m)</label><input type="number" id="col-H" value="3.0" step="0.1" min="1.5"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Hormigón</label>
+            <select id="col-ha">
+              <option value="25">HA-25</option>
+              <option value="30" selected>HA-30</option>
+              <option value="35">HA-35</option>
+              <option value="40">HA-40</option>
+              <option value="45">HA-45</option>
+              <option value="50">HA-50</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Acero</label>
+            <select id="col-acero">
+              <option value="500S">B 500 S</option>
+              <option value="500SD">B 500 SD</option>
+            </select>
+          </div>
+          <div class="field"><label>σ adm (kN/m²)</label><input type="number" id="ter-sadm" value="200" step="10"></div>
+        </div>
+        <button class="btn-calc" onclick="calcularPilar()">Calcular, dibujar y generar memoria</button>
+      </div>
+    </div>
+
+    <div class="box" id="p-res" style="display:none;">
+      <div class="box-title"><span>Resumen de cálculo</span><span>CE / CTE</span></div>
+      <table class="res-table">
+        <tr><td class="lbl">N<sub>servicio</sub> (G + Q)</td><td class="val" id="pr-Nserv">-</td></tr>
+        <tr><td class="lbl">N<sub>Ed</sub> (1,35·G + 1,5·Q)</td><td class="val" id="pr-Ned">-</td></tr>
+        <tr><td class="lbl">Zapata propuesta (a × b × h)</td><td class="val" id="pr-zap">-</td></tr>
+        <tr><td class="lbl">Tensión máxima terreno (σ)</td><td class="val" id="pr-sig">-</td></tr>
+        <tr><td class="lbl">Parrilla zapata (X e Y)</td><td class="val" id="pr-parrilla">-</td></tr>
+        <tr><td class="lbl">Armadura longitudinal pilar</td><td class="val" id="pr-asmin">-</td></tr>
+        <tr><td class="lbl">Estribos pilar (conf. / central)</td><td class="val" id="pr-est">-</td></tr>
+      </table>
+      <div id="pr-verdict" class="verdict ok">-</div>
+    </div>
+
+    <div class="box" id="p-draw-box" style="display:none;">
+      <div class="box-title"><span>Esquema de armado del pilar</span><span>nEØd/s</span></div>
+      <div class="box-body">
+        <svg id="pilar-svg" viewBox="0 0 600 320"></svg>
+      </div>
+    </div>
+
+    <div class="box" id="p-zap-box" style="display:none;">
+      <div class="box-title"><span>Detalle simplificado de zapata</span><span>Sección y Planta</span></div>
+      <div class="box-body">
+        <svg id="zapata-svg" viewBox="0 0 600 250"></svg>
+      </div>
+    </div>
+
+    <div class="box" id="p-mem-box" style="display:none;">
+      <div class="box-title">
+        <span>Memoria justificativa</span>
+        <button class="btn-small" onclick="copiarMemoria()">Copiar texto</button>
+      </div>
+      <div class="box-body" id="memoria-visual"></div>
+    </div>
+  </section>
+
+  <!-- VISTA 3: CUBICAR -->
+  <section id="view-cubicar" class="view">
+    <div class="box">
+      <div class="box-title"><span>Cubicación y peso</span></div>
+      <div class="box-body">
+        <div class="grid-2">
+          <div class="field"><label>Largo (m)</label><input type="number" id="c-l" value="5" step="0.1"></div>
+          <div class="field"><label>Ancho (m)</label><input type="number" id="c-a" value="0.3" step="0.05"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Alto / canto (m)</label><input type="number" id="c-h" value="0.5" step="0.05"></div>
+          <div class="field"><label>Merma (%)</label><input type="number" id="c-m" value="5" step="1"></div>
+        </div>
+        <div class="field">
+          <label>Material</label>
+          <select id="c-mat">
+            <option value="25">Hormigón armado (25 kN/m³)</option>
+            <option value="24">Hormigón en masa (24 kN/m³)</option>
+            <option value="78.5">Acero estructural (78,5 kN/m³)</option>
+            <option value="18">Tierra / zahorra (18 kN/m³)</option>
+            <option value="10">Agua (10 kN/m³)</option>
+          </select>
+        </div>
+        <button class="btn-calc" onclick="calcularCub()">Calcular</button>
+      </div>
+      <table class="res-table" id="c-res" style="display:none;">
+        <tr><td class="lbl">Volumen con merma</td><td class="val" id="r-vol">-</td></tr>
+        <tr><td class="lbl">Cubas estimadas (8 m³)</td><td class="val" id="r-cubas">-</td></tr>
+        <tr><td class="lbl">Peso total</td><td class="val" id="r-pkn">-</td></tr>
+        <tr><td class="lbl">Masa equivalente</td><td class="val" id="r-pt">-</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- VISTA 4: UNIDADES -->
+  <section id="view-unidades" class="view">
+    <div class="box">
+      <div class="box-title"><span>Conversor de tensiones</span></div>
+      <div class="box-body">
+        <div class="grid-2">
+          <div class="field"><label>Valor</label><input type="number" id="u-val" value="1" oninput="convertir()"></div>
+          <div class="field">
+            <label>Unidad origen</label>
+            <select id="u-unit" onchange="convertir()">
+              <option value="MPa">MPa (N/mm²)</option>
+              <option value="kNm2">kN/m² (kPa)</option>
+              <option value="kgcm2">kg/cm²</option>
+              <option value="bar">bar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <table class="res-table">
+        <tr><td class="lbl">MPa (N/mm²)</td><td class="val" id="u-mpa">-</td></tr>
+        <tr><td class="lbl">kN/m² (kPa)</td><td class="val" id="u-knm2">-</td></tr>
+        <tr><td class="lbl">kg/cm²</td><td class="val" id="u-kgcm2">-</td></tr>
+        <tr><td class="lbl">bar</td><td class="val" id="u-bar">-</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div class="legal">VECTRA · Cálculos orientativos de predimensionado. No sustituyen un proyecto visado.</div>
+</div>
+
+<!-- MODAL DE SELECCIÓN DE PERFILES (VIGAS 1D) -->
+<div id="modal-perfiles" class="modal-backdrop" onclick="if(event.target === this) cerrarModalPerfiles()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <strong>Seleccionar perfil metálico</strong>
+      <button type="button" class="modal-close" onclick="cerrarModalPerfiles()">Cerrar</button>
+    </div>
+    <div class="modal-body">
+      <table class="data-table">
+        <thead><tr><th>Perfil</th><th>kg/m</th><th>Ix (cm⁴)</th><th>Wx (cm³)</th><th></th></tr></thead>
+        <tbody id="tb-perfiles"></tbody>
+        <tbody>
+          <tr class="custom-row">
+            <td><input type="text" id="cust-name" placeholder="Manual"></td>
+            <td>—</td>
+            <td><input type="number" id="cust-ix" placeholder="Ix cm⁴"></td>
+            <td><input type="number" id="cust-e" value="210" placeholder="E GPa" title="E (GPa)"></td>
+            <td><button type="button" class="btn-small" onclick="usarPerfilManual()">Usar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>
 
 <script>
-  function openView(id) {
+  let material = 'acero';
+  let modoCarga = 'directa';
+  let memoriaTextoPlano = '';
+
+  function openView(id, title) {
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById('view-' + id).classList.add('active');
+    document.getElementById('header-title').innerText = title;
+    document.getElementById('header-sub').style.display = id === 'menu' ? 'inline' : 'none';
     document.getElementById('btn-back').style.display = id === 'menu' ? 'none' : 'inline-block';
+    if (id === 'porticos') dibujarLienzo();
     window.scrollTo(0, 0);
   }
 
+  /* ---- PÓRTICOS Y CERCHAS 2D (SNAP-TO-GRID + AUTO-ZOOM + COLORES) ---- */
+  const GRID_COLS = 10, GRID_ROWS = 6, GPAD = 50, GSTEP = 50;
+  let fTool = 'bar';
+  let fLabelMode = 'id';   // 'none' | 'id' | 'val'
+  let fZoomMode = 'grid';  // 'grid' | 'fit'
+  let fNodes = []; // { id, x, y, sup: 'none'|'pin'|'roller'|'fix', fx: 0, fy: 0 }
+  let fBars = [];  // { a, b }
+  let fPendingNode = null;
+  let fNextId = 1;
+  let fLastReac = [];
+  let fLastBars = [];
+
+  const frameProfs = {
+    '200':   { E: 210e6, A: 28.5e-4, I: 1943e-8, name: 'IPE 200' },
+    '240':   { E: 210e6, A: 39.1e-4, I: 3892e-8, name: 'IPE 240' },
+    '300':   { E: 210e6, A: 53.8e-4, I: 8356e-8, name: 'IPE 300' },
+    '160':   { E: 210e6, A: 54.3e-4, I: 2492e-8, name: 'HEB 160' },
+    'ej100': { E: 100,   A: 1,       I: 1e-12,   name: 'Clase EA=100 kN' }
+  };
+
+  function gxToPx(x) { return GPAD + x * GSTEP; }
+  function gyToPx(y) { return 360 - GPAD - y * GSTEP; }
+
+  function setFrameTool(t) {
+    fTool = t; fPendingNode = null;
+    ['bar','sup','load','del'].forEach(k => document.getElementById('tb-' + k).classList.toggle('active', k === t));
+    const hints = {
+      bar: 'Toca un punto de la rejilla y luego otro para añadir una barra clavada a 0°, 45° o 90°.',
+      sup: 'Toca un nudo para rotar su apoyo: Libre → Fijo → Móvil → Empotrado.',
+      load: 'Toca un nudo para aplicar o quitar las cargas Px y Py (kN).',
+      del: 'Toca una barra (punto medio) o un nudo para eliminarlo.'
+    };
+    document.getElementById('frame-hint').innerText = hints[t];
+    dibujarLienzo();
+  }
+
+  function setLabelMode(m) {
+    fLabelMode = m;
+    ['none','id','val'].forEach(k => document.getElementById('lbl-' + k).classList.toggle('active', k === m));
+    dibujarLienzo();
+  }
+
+  function setZoomMode(m) {
+    fZoomMode = m;
+    document.getElementById('zoom-grid').classList.toggle('active', m === 'grid');
+    document.getElementById('zoom-fit').classList.toggle('active', m === 'fit');
+    dibujarLienzo();
+  }
+
+  function getOrCreateNode(gx, gy) {
+    let n = fNodes.find(item => item.x === gx && item.y === gy);
+    if (!n) { n = { id: fNextId++, x: gx, y: gy, sup: 'none', fx: 0, fy: 0 }; fNodes.push(n); }
+    return n;
+  }
+
+  function limpiarFrame() {
+    fNodes = []; fBars = []; fPendingNode = null; fNextId = 1; fLastReac = []; fLastBars = [];
+    setZoomMode('grid');
+    document.getElementById('f-res').style.display = 'none';
+    document.getElementById('frame-status').innerText = 'Vacío';
+    dibujarLienzo();
+  }
+
+  function cargarPlantilla(tipo) {
+    fNodes = []; fBars = []; fPendingNode = null; fNextId = 1; fLastReac = []; fLastBars = [];
+    document.getElementById('f-res').style.display = 'none';
+    if (tipo === 'triangulo') {
+      const n1 = getOrCreateNode(2, 1), n2 = getOrCreateNode(8, 1), n3 = getOrCreateNode(5, 4);
+      n1.sup = 'pin'; n2.sup = 'roller'; n3.fx = 0; n3.fy = -20;
+      fBars.push({ a: n1.id, b: n2.id }, { a: n1.id, b: n3.id }, { a: n3.id, b: n2.id });
+    } else if (tipo === 'portico') {
+      const n1 = getOrCreateNode(2, 0), n2 = getOrCreateNode(2, 3), n3 = getOrCreateNode(5, 4), n4 = getOrCreateNode(8, 3), n5 = getOrCreateNode(8, 0);
+      n1.sup = 'fix'; n5.sup = 'fix'; n3.fx = 0; n3.fy = -30;
+      fBars.push({ a: n1.id, b: n2.id }, { a: n2.id, b: n3.id }, { a: n3.id, b: n4.id }, { a: n4.id, b: n5.id });
+    } else if (tipo === 'mensula') {
+      const n1 = getOrCreateNode(2, 1), n2 = getOrCreateNode(2, 4), n3 = getOrCreateNode(6, 4);
+      n1.sup = 'fix'; n3.fx = 0; n3.fy = -20;
+      fBars.push({ a: n1.id, b: n2.id }, { a: n2.id, b: n3.id });
+    }
+    document.getElementById('frame-status').innerText = `${fNodes.length} nudos · ${fBars.length} barras`;
+    dibujarLienzo();
+  }
+
+  function clickLienzo(evt) {
+    const svg = document.getElementById('frame-svg');
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    const loc = pt.matrixTransform(svg.getScreenCTM().inverse());
+    const gx = Math.max(0, Math.min(GRID_COLS, Math.round((loc.x - GPAD) / GSTEP)));
+    const gy = Math.max(0, Math.min(GRID_ROWS, Math.round((360 - GPAD - loc.y) / GSTEP)));
+
+    if (fTool === 'bar') {
+      const node = getOrCreateNode(gx, gy);
+      if (fPendingNode === null) {
+        fPendingNode = node.id;
+      } else if (fPendingNode !== node.id) {
+        const exists = fBars.some(b => (b.a === fPendingNode && b.b === node.id) || (b.a === node.id && b.b === fPendingNode));
+        if (!exists) fBars.push({ a: fPendingNode, b: node.id });
+        fPendingNode = null;
+        fLastReac = []; fLastBars = [];
+      } else {
+        fPendingNode = null;
+      }
+    } else if (fTool === 'sup') {
+      const n = fNodes.find(item => item.x === gx && item.y === gy);
+      if (n) {
+        const order = ['none', 'pin', 'roller', 'fix'];
+        n.sup = order[(order.indexOf(n.sup) + 1) % order.length];
+        fLastReac = []; fLastBars = [];
+      }
+    } else if (fTool === 'load') {
+      const n = fNodes.find(item => item.x === gx && item.y === gy);
+      if (n) {
+        const pxVal = parseFloat(document.getElementById('f-Px').value) || 0;
+        const pyVal = parseFloat(document.getElementById('f-Py').value) || 0;
+        if (n.fx !== 0 || n.fy !== 0) { n.fx = 0; n.fy = 0; }
+        else { n.fx = pxVal; n.fy = pyVal; }
+        fLastReac = []; fLastBars = [];
+      }
+    } else if (fTool === 'del') {
+      const nIdx = fNodes.findIndex(item => item.x === gx && item.y === gy);
+      if (nIdx >= 0) {
+        const delId = fNodes[nIdx].id;
+        fNodes.splice(nIdx, 1);
+        fBars = fBars.filter(b => b.a !== delId && b.b !== delId);
+      } else {
+        const bIdx = fBars.findIndex(b => {
+          const na = fNodes.find(x => x.id === b.a), nb = fNodes.find(x => x.id === b.b);
+          if (!na || !nb) return false;
+          const mx = (gxToPx(na.x) + gxToPx(nb.x)) / 2, my = (gyToPx(na.y) + gyToPx(nb.y)) / 2;
+          return Math.hypot(mx - loc.x, my - loc.y) < 28;
+        });
+        if (bIdx >= 0) fBars.splice(bIdx, 1);
+      }
+      fLastReac = []; fLastBars = [];
+    }
+    document.getElementById('frame-status').innerText = `${fNodes.length} nudos · ${fBars.length} barras`;
+    dibujarLienzo();
+  }
+
+  function dibujarLienzo() {
+    const svg = document.getElementById('frame-svg');
+    let scale = 1;
+    if (fZoomMode === 'fit' && fNodes.length > 0) {
+      const xs = fNodes.map(n => gxToPx(n.x));
+      const ys = fNodes.map(n => gyToPx(n.y));
+      const minX = Math.min(...xs), maxX = Math.max(...xs);
+      const minY = Math.min(...ys), maxY = Math.max(...ys);
+      const pad = 55;
+      const w = Math.max(120, (maxX - minX) + pad * 2);
+      const h = Math.max(100, (maxY - minY) + pad * 2);
+      svg.setAttribute('viewBox', `${minX - pad} ${minY - pad} ${w} ${h}`);
+      scale = Math.max(0.5, Math.min(1, w / 600));
+    } else {
+      svg.setAttribute('viewBox', '0 0 600 360');
+    }
+
+    const fs = (9.5 * scale).toFixed(1);
+    const fsN = (9.5 * scale).toFixed(1);
+    const swBar = (4.2 * scale).toFixed(1);
+    const rNode = (5.5 * scale).toFixed(1);
+    let s = '';
+
+    for (let x = 0; x <= GRID_COLS; x++) {
+      const px = gxToPx(x);
+      s += `<line x1="${px}" y1="${gyToPx(0)}" x2="${px}" y2="${gyToPx(GRID_ROWS)}" stroke="#e3e8ee" stroke-width="1"/>`;
+      if (fZoomMode === 'grid') s += `<text x="${px}" y="${gyToPx(0) + 18}" text-anchor="middle" font-size="10" fill="#8b99a8">${x}</text>`;
+    }
+    for (let y = 0; y <= GRID_ROWS; y++) {
+      const py = gyToPx(y);
+      s += `<line x1="${gxToPx(0)}" y1="${py}" x2="${gxToPx(GRID_COLS)}" y2="${py}" stroke="#e3e8ee" stroke-width="1"/>`;
+      if (fZoomMode === 'grid') s += `<text x="${gxToPx(0) - 12}" y="${py + 4}" text-anchor="end" font-size="10" fill="#8b99a8">${y}</text>`;
+    }
+    for (let x = 0; x <= GRID_COLS; x++) {
+      for (let y = 0; y <= GRID_ROWS; y++) {
+        s += `<circle cx="${gxToPx(x)}" cy="${gyToPx(y)}" r="2" fill="#bcc7d4"/>`;
+      }
+    }
+
+    fBars.forEach((b, idx) => {
+      const na = fNodes.find(n => n.id === b.a), nb = fNodes.find(n => n.id === b.b);
+      if (!na || !nb) return;
+      const x1 = gxToPx(na.x), y1 = gyToPx(na.y), x2 = gxToPx(nb.x), y2 = gyToPx(nb.y);
+      const info = fLastBars[idx];
+      let color = '#14202b';
+      if (info) {
+        if (info.N > 0.01) color = '#1d4ed8';
+        else if (info.N < -0.01) color = '#c5221f';
+        else color = '#7b8794';
+      }
+      s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${swBar}" stroke-linecap="round"/>`;
+
+      if (fLabelMode !== 'none') {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        const txt = (fLabelMode === 'val' && info) ? `${info.N > 0 ? '+' : ''}${info.N.toFixed(2)}` : `B${idx+1}`;
+        const bw = (txt.length * 5.2 + 8) * scale;
+        const bh = 13 * scale;
+        s += `<rect x="${mx - bw/2}" y="${my - bh/2}" width="${bw}" height="${bh}" rx="2" fill="rgba(255,255,255,0.9)" stroke="#d4dce3" stroke-width="0.7"/>`;
+        s += `<text x="${mx}" y="${my + bh*0.28}" text-anchor="middle" font-size="${fs}" font-weight="bold" fill="${color}">${txt}</text>`;
+      }
+    });
+
+    fNodes.forEach(n => {
+      const px = gxToPx(n.x), py = gyToPx(n.y);
+      if (n.sup === 'pin') {
+        s += `<polygon points="${px},${py+2} ${px-10*scale},${py+15*scale} ${px+10*scale},${py+15*scale}" fill="#e6ebf0" stroke="#14202b" stroke-width="${1.6*scale}"/>`;
+      } else if (n.sup === 'roller') {
+        s += `<polygon points="${px},${py+2} ${px-9*scale},${py+12*scale} ${px+9*scale},${py+12*scale}" fill="#e6ebf0" stroke="#14202b" stroke-width="${1.6*scale}"/>`;
+        s += `<circle cx="${px-5*scale}" cy="${py+15*scale}" r="${2.3*scale}" fill="none" stroke="#14202b" stroke-width="${1.3*scale}"/>`;
+        s += `<circle cx="${px+5*scale}" cy="${py+15*scale}" r="${2.3*scale}" fill="none" stroke="#14202b" stroke-width="${1.3*scale}"/>`;
+      } else if (n.sup === 'fix') {
+        s += `<rect x="${px-12*scale}" y="${py+2}" width="${24*scale}" height="${8*scale}" fill="#9fb0c0" stroke="#14202b" stroke-width="${1.6*scale}"/>`;
+      }
+      if (n.fx !== 0) {
+        const dir = n.fx > 0 ? 1 : -1;
+        s += `<line x1="${px - dir*38*scale}" y1="${py}" x2="${px - dir*8*scale}" y2="${py}" stroke="#1d4ed8" stroke-width="${2.2*scale}"/>`;
+        s += `<polygon points="${px - dir*6*scale},${py} ${px - dir*14*scale},${py-4.5*scale} ${px - dir*14*scale},${py+4.5*scale}" fill="#1d4ed8"/>`;
+        s += `<text x="${px - dir*22*scale}" y="${py - 8*scale}" text-anchor="middle" font-size="${fsN}" font-weight="bold" fill="#1d4ed8">${n.fx} kN</text>`;
+      }
+      if (n.fy !== 0) {
+        const dir = n.fy < 0 ? 1 : -1;
+        s += `<line x1="${px}" y1="${py - dir*34*scale}" x2="${px}" y2="${py - dir*8*scale}" stroke="#1d4ed8" stroke-width="${2.2*scale}"/>`;
+        s += `<polygon points="${px},${py - dir*6*scale} ${px-4.5*scale},${py - dir*14*scale} ${px+4.5*scale},${py - dir*14*scale}" fill="#1d4ed8"/>`;
+        s += `<text x="${px}" y="${py - dir*38*scale}" text-anchor="middle" font-size="${fsN}" font-weight="bold" fill="#1d4ed8">${n.fy} kN</text>`;
+      }
+      const sel = n.id === fPendingNode;
+      s += `<circle cx="${px}" cy="${py}" r="${sel ? rNode*1.3 : rNode}" fill="${sel ? '#c84b18' : '#ffffff'}" stroke="${sel ? '#c84b18' : '#14202b'}" stroke-width="${2*scale}"/>`;
+      if (fLabelMode === 'id') {
+        s += `<text x="${px + 8*scale}" y="${py - 6*scale}" font-size="${fsN}" font-weight="bold" fill="#14202b">N${n.id}</text>`;
+      }
+    });
+    svg.innerHTML = s;
+  }
+
+  function solveGauss(A, b) {
+    const n = b.length;
+    const M = A.map((row, i) => row.concat([b[i]]));
+    for (let i = 0; i < n; i++) {
+      let maxR = i;
+      for (let k = i + 1; k < n; k++) if (Math.abs(M[k][i]) > Math.abs(M[maxR][i])) maxR = k;
+      if (Math.abs(M[maxR][i]) < 1e-10) return null;
+      const tmp = M[i]; M[i] = M[maxR]; M[maxR] = tmp;
+      for (let k = i + 1; k < n; k++) {
+        const f = M[k][i] / M[i][i];
+        for (let j = i; j <= n; j++) M[k][j] -= f * M[i][j];
+      }
+    }
+    const x = new Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) {
+      let s = M[i][n];
+      for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j];
+      x[i] = s / M[i][i];
+    }
+    return x;
+  }
+
+  function resolverPortico() {
+    if (fNodes.length < 2 || fBars.length < 1) { alert('Añade al menos 2 nudos y 1 barra.'); return; }
+    const prof = frameProfs[document.getElementById('f-prof').value];
+    const esArt = document.getElementById('f-union').value === 'articulado';
+    const E = prof.E, A = prof.A, I = esArt ? 1e-12 : prof.I;
+    const nN = fNodes.length, ndof = nN * 3;
+    const idToIdx = {};
+    fNodes.forEach((n, i) => idToIdx[n.id] = i);
+
+    const K = Array.from({ length: ndof }, () => new Array(ndof).fill(0));
+    const F = new Array(ndof).fill(0);
+    fNodes.forEach((n, i) => { F[i * 3] = n.fx || 0; F[i * 3 + 1] = n.fy || 0; });
+
+    const elemData = [];
+    fBars.forEach(b => {
+      const ia = idToIdx[b.a], ib = idToIdx[b.b];
+      if (ia === undefined || ib === undefined) return;
+      const na = fNodes[ia], nb = fNodes[ib];
+      const dx = nb.x - na.x, dy = nb.y - na.y;
+      const L = Math.hypot(dx, dy);
+      if (L < 1e-6) return;
+      const c = dx / L, s = dy / L;
+      const ea_L = E * A / L, ei_L3 = 12 * E * I / (L * L * L), ei_L2 = 6 * E * I / (L * L), ei_L = 4 * E * I / L, ei_L2b = 2 * E * I / L;
+      const kLoc = [
+        [ ea_L,   0,      0,     -ea_L,   0,      0],
+        [ 0,      ei_L3,  ei_L2,  0,     -ei_L3,  ei_L2],
+        [ 0,      ei_L2,  ei_L,   0,     -ei_L2,  ei_L2b],
+        [-ea_L,   0,      0,      ea_L,   0,      0],
+        [ 0,     -ei_L3, -ei_L2,  0,      ei_L3, -ei_L2],
+        [ 0,      ei_L2,  ei_L2b, 0,     -ei_L2,  ei_L]
+      ];
+      const T = [
+        [ c, s, 0, 0, 0, 0],
+        [-s, c, 0, 0, 0, 0],
+        [ 0, 0, 1, 0, 0, 0],
+        [ 0, 0, 0, c, s, 0],
+        [ 0, 0, 0,-s, c, 0],
+        [ 0, 0, 0, 0, 0, 1]
+      ];
+      const map = [ia*3, ia*3+1, ia*3+2, ib*3, ib*3+1, ib*3+2];
+      const kT = Array.from({ length: 6 }, () => new Array(6).fill(0));
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) for (let m = 0; m < 6; m++) kT[i][j] += kLoc[i][m] * T[m][j];
+      const kGlob = Array.from({ length: 6 }, () => new Array(6).fill(0));
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) for (let m = 0; m < 6; m++) kGlob[i][j] += T[m][i] * kT[m][j];
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) K[map[i]][map[j]] += kGlob[i][j];
+      elemData.push({ L, kLoc, T, map });
+    });
+
+    const fixed = new Array(ndof).fill(false);
+    fNodes.forEach((n, i) => {
+      if (n.sup === 'fix') { fixed[i*3] = true; fixed[i*3+1] = true; fixed[i*3+2] = true; }
+      else if (n.sup === 'pin') { fixed[i*3] = true; fixed[i*3+1] = true; }
+      else if (n.sup === 'roller') { fixed[i*3+1] = true; }
+    });
+    const freeIdx = [];
+    for (let i = 0; i < ndof; i++) if (!fixed[i]) freeIdx.push(i);
+    if (freeIdx.length === 0) { alert('Todos los nudos están fijados.'); return; }
+
+    const Kff = freeIdx.map(i => freeIdx.map(j => K[i][j]));
+    const Ff = freeIdx.map(i => F[i]);
+    const Uf = solveGauss(Kff, Ff);
+    if (!Uf) {
+      document.getElementById('f-res').style.display = 'block';
+      document.getElementById('f-verdict').className = 'verdict err';
+      document.getElementById('f-verdict').innerText = 'Estructura inestable o mecanismo (revisa los apoyos).';
+      return;
+    }
+
+    const U = new Array(ndof).fill(0);
+    freeIdx.forEach((gIdx, k) => { U[gIdx] = Uf[k]; });
+    const R = new Array(ndof).fill(0);
+    for (let i = 0; i < ndof; i++) {
+      let s = -F[i];
+      for (let j = 0; j < ndof; j++) s += K[i][j] * U[j];
+      R[i] = s;
+    }
+
+    const rb = document.getElementById('f-reac-body');
+    rb.innerHTML = '';
+    fLastReac = [];
+    fNodes.forEach((n, i) => {
+      if (n.sup !== 'none') {
+        const rx = R[i*3], ry = R[i*3+1], rm = R[i*3+2];
+        rb.innerHTML += `<tr><td><strong>N${n.id}</strong> (${n.sup})</td><td>${rx.toFixed(2)}</td><td>${ry.toFixed(2)}</td><td>${rm.toFixed(2)}</td></tr>`;
+        fLastReac.push({ id: n.id, rx, ry, rm });
+      }
+    });
+
+    const bb = document.getElementById('f-bar-body');
+    bb.innerHTML = '';
+    fLastBars = [];
+    elemData.forEach((el, idx) => {
+      const uG = el.map.map(m => U[m]);
+      const uL = new Array(6).fill(0);
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) uL[i] += el.T[i][j] * uG[j];
+      const fL = new Array(6).fill(0);
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) fL[i] += el.kLoc[i][j] * uL[j];
+      const N = fL[3];
+      const Vmax = Math.max(Math.abs(fL[1]), Math.abs(fL[4]));
+      const Mmax = Math.max(Math.abs(fL[2]), Math.abs(fL[5]));
+      fLastBars.push({ N, Vmax, Mmax });
+      const nCol = N > 0.01 ? '#1d4ed8' : (N < -0.01 ? '#c5221f' : '#5c6b7a');
+      bb.innerHTML += `<tr><td><strong>B${idx+1}</strong></td><td>${el.L.toFixed(2)}</td><td style="color:${nCol};"><strong>${N.toFixed(3)}</strong></td><td>${Vmax.toFixed(2)}</td><td>${Mmax.toFixed(2)}</td></tr>`;
+    });
+
+    document.getElementById('f-res-tag').innerText = `${prof.name} · ${esArt ? 'Articulada' : 'Rígida'}`;
+    document.getElementById('f-verdict').className = 'verdict ok';
+    document.getElementById('f-verdict').innerText = `Resuelta (${fNodes.length} nudos, ${fBars.length} barras).`;
+    document.getElementById('f-res').style.display = 'block';
+
+    fZoomMode = 'fit';
+    fLabelMode = 'val';
+    document.getElementById('zoom-grid').classList.remove('active');
+    document.getElementById('zoom-fit').classList.add('active');
+    ['none','id','val'].forEach(k => document.getElementById('lbl-' + k).classList.toggle('active', k === 'val'));
+    dibujarLienzo();
+  }
+
+  /* ---- VIGAS 1D ---- */
+  function setMaterial(mat) {
+    material = mat;
+    document.getElementById('btn-acero').classList.toggle('active', mat === 'acero');
+    document.getElementById('btn-hormigon').classList.toggle('active', mat === 'hormigon');
+    document.getElementById('sec-acero').style.display = mat === 'acero' ? 'block' : 'none';
+    document.getElementById('sec-hormigon').style.display = mat === 'hormigon' ? 'block' : 'none';
+    document.getElementById('tag-mat').innerText = mat === 'acero' ? 'Acero' : 'Hormigón';
+  }
+  function abrirModalPerfiles() { document.getElementById('modal-perfiles').classList.add('open'); }
+  function cerrarModalPerfiles() { document.getElementById('modal-perfiles').classList.remove('open'); }
+
+  const perfiles = [
+    { n: 'IPE 160', p: 15.8, ix: 869, wx: 109 },
+    { n: 'IPE 200', p: 22.4, ix: 1943, wx: 194 },
+    { n: 'IPE 240', p: 30.7, ix: 3892, wx: 324 },
+    { n: 'IPE 300', p: 42.2, ix: 8356, wx: 557 },
+    { n: 'IPE 360', p: 57.1, ix: 16270, wx: 904 },
+    { n: 'HEB 140', p: 33.7, ix: 1509, wx: 216 },
+    { n: 'HEB 180', p: 51.2, ix: 3831, wx: 426 },
+    { n: 'HEB 200', p: 61.3, ix: 5696, wx: 570 },
+    { n: 'HEB 240', p: 83.2, ix: 11260, wx: 938 }
+  ];
+  const tb = document.getElementById('tb-perfiles');
+  perfiles.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${p.n}</strong></td><td>${p.p}</td><td>${p.ix}</td><td>${p.wx}</td><td><button type="button" class="btn-small" onclick="seleccionarPerfil('${p.n}', ${p.ix}, 210)">Elegir</button></td>`;
+    tb.appendChild(tr);
+  });
+  function seleccionarPerfil(nombre, ix, eGpa) {
+    document.getElementById('a-I').value = ix;
+    document.getElementById('a-E').value = eGpa;
+    document.getElementById('pp-label').innerText = nombre;
+    document.getElementById('pp-meta').innerText = `Ix = ${ix} cm⁴ · E = ${eGpa} GPa`;
+    cerrarModalPerfiles();
+  }
+  function usarPerfilManual() {
+    const nombre = document.getElementById('cust-name').value.trim() || 'Perfil manual';
+    const ix = parseFloat(document.getElementById('cust-ix').value);
+    const eGpa = parseFloat(document.getElementById('cust-e').value) || 210;
+    if (!ix || ix <= 0) { alert('Introduce un valor de inercia Ix (cm⁴) válido.'); return; }
+    seleccionarPerfil(nombre, ix, eGpa);
+  }
+  function leerCargas() {
+    const L = Math.max(0.1, parseFloat(document.getElementById('v-L').value) || 5);
+    const q = parseFloat(document.getElementById('q-val').value) || 0;
+    let x1 = Math.max(0, Math.min(L, parseFloat(document.getElementById('q-x1').value) || 0));
+    let x2 = Math.max(0, Math.min(L, parseFloat(document.getElementById('q-x2').value) || 0));
+    if (x2 < x1) { const t = x1; x1 = x2; x2 = t; }
+    const pts = [
+      { v: parseFloat(document.getElementById('p1-v').value) || 0, x: Math.max(0, Math.min(L, parseFloat(document.getElementById('p1-x').value) || 0)) },
+      { v: parseFloat(document.getElementById('p2-v').value) || 0, x: Math.max(0, Math.min(L, parseFloat(document.getElementById('p2-x').value) || 0)) },
+      { v: parseFloat(document.getElementById('p3-v').value) || 0, x: Math.max(0, Math.min(L, parseFloat(document.getElementById('p3-x').value) || 0)) }
+    ].filter(p => p.v !== 0);
+    return { L, q, x1, x2, pts };
+  }
+  function dibujar() {
+    const svg = document.getElementById('beam-svg');
+    const tipo = document.getElementById('v-tipo').value;
+    const { L, q, x1, x2, pts } = leerCargas();
+    const padX = 50, beamY = 122, width = 600 - padX * 2;
+    const toX = x => padX + (x / L) * width;
+    let s = '';
+    s += `<line x1="${padX}" y1="162" x2="${padX + width}" y2="162" stroke="#5c6b7a" stroke-width="1"/>`;
+    s += `<line x1="${padX}" y1="156" x2="${padX}" y2="168" stroke="#5c6b7a" stroke-width="1"/>`;
+    s += `<line x1="${padX + width}" y1="156" x2="${padX + width}" y2="168" stroke="#5c6b7a" stroke-width="1"/>`;
+    s += `<text x="${padX + width / 2}" y="177" text-anchor="middle" font-size="12" fill="#14202b">L = ${L} m</text>`;
+    s += `<line x1="${padX}" y1="${beamY}" x2="${padX + width}" y2="${beamY}" stroke="#14202b" stroke-width="6"/>`;
+    if (tipo === 'biapoyada') {
+      s += `<polygon points="${padX},${beamY+3} ${padX-10},${beamY+22} ${padX+10},${beamY+22}" fill="none" stroke="#14202b" stroke-width="2"/>`;
+      s += `<polygon points="${padX+width},${beamY+3} ${padX+width-10},${beamY+22} ${padX+width+10},${beamY+22}" fill="none" stroke="#14202b" stroke-width="2"/>`;
+    } else if (tipo === 'biempotrada') {
+      s += `<rect x="${padX-10}" y="${beamY-20}" width="10" height="40" fill="#cbd2d9" stroke="#14202b" stroke-width="2"/>`;
+      s += `<rect x="${padX+width}" y="${beamY-20}" width="10" height="40" fill="#cbd2d9" stroke="#14202b" stroke-width="2"/>`;
+    } else {
+      s += `<rect x="${padX-10}" y="${beamY-20}" width="10" height="40" fill="#cbd2d9" stroke="#14202b" stroke-width="2"/>`;
+    }
+    if (q !== 0 && x2 > x1) {
+      const sx1 = toX(x1), sx2 = toX(x2), topY = beamY - 36;
+      s += `<rect x="${sx1}" y="${topY}" width="${sx2 - sx1}" height="32" fill="rgba(200,75,24,0.12)" stroke="#c84b18" stroke-width="1"/>`;
+      const nArrows = Math.max(2, Math.round((sx2 - sx1) / 36));
+      for (let i = 0; i <= nArrows; i++) {
+        const ax = sx1 + (i / nArrows) * (sx2 - sx1);
+        s += `<line x1="${ax}" y1="${topY}" x2="${ax}" y2="${beamY-6}" stroke="#c84b18" stroke-width="1.5"/>`;
+        s += `<polygon points="${ax},${beamY-4} ${ax-3.5},${beamY-11} ${ax+3.5},${beamY-11}" fill="#c84b18"/>`;
+      }
+      s += `<text x="${(sx1 + sx2)/2}" y="${topY - 6}" text-anchor="middle" font-size="11" font-weight="bold" fill="#c84b18">q = ${q} kN/m [${x1}–${x2} m]</text>`;
+    }
+    pts.forEach(p => {
+      const ax = toX(p.x), topY = beamY - 68;
+      s += `<line x1="${ax}" y1="${topY}" x2="${ax}" y2="${beamY-6}" stroke="#1d4ed8" stroke-width="2.5"/>`;
+      s += `<polygon points="${ax},${beamY-4} ${ax-5},${beamY-14} ${ax+5},${beamY-14}" fill="#1d4ed8"/>`;
+      s += `<text x="${ax}" y="${topY - 5}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">${p.v} kN</text>`;
+      s += `<text x="${ax}" y="${beamY + 34}" text-anchor="middle" font-size="10" fill="#1d4ed8">x=${p.x}m</text>`;
+    });
+    svg.innerHTML = s;
+  }
+  function drawChart(svgId, data, color, fill, invertY, unit, height) {
+    const svg = document.getElementById(svgId);
+    const padX = 48, padY = 18, w = 600 - padX * 2, h = height - padY * 2;
+    let minV = Math.min(0, ...data), maxV = Math.max(0, ...data);
+    if (maxV - minV < 1e-6) { maxV = 1; minV = -1; }
+    const range = maxV - minV;
+    const mapX = i => padX + (i / (data.length - 1)) * w;
+    const mapY = val => invertY ? padY + ((val - minV) / range) * h : padY + ((maxV - val) / range) * h;
+    const y0 = mapY(0);
+    let pts = '';
+    for (let i = 0; i < data.length; i++) pts += `${mapX(i).toFixed(1)},${mapY(data[i]).toFixed(1)} `;
+    const poly = `${padX},${y0.toFixed(1)} ${pts}${padX + w},${y0.toFixed(1)}`;
+    svg.innerHTML = `<polygon points="${poly}" fill="${fill}"/><line x1="${padX}" y1="${y0.toFixed(1)}" x2="${padX + w}" y2="${y0.toFixed(1)}" stroke="#5c6b7a" stroke-width="1" stroke-dasharray="3,3"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2"/><text x="${padX - 6}" y="${padY + 4}" text-anchor="end" font-size="10" fill="#5c6b7a">${(invertY ? minV : maxV).toFixed(1)}</text><text x="${padX - 6}" y="${height - padY + 3}" text-anchor="end" font-size="10" fill="#5c6b7a">${(invertY ? maxV : minV).toFixed(1)}</text><text x="${padX + w + 4}" y="${y0 + 3}" font-size="9" fill="#5c6b7a">${unit}</text>`;
+  }
+  function calcularViga() {
+    dibujar();
+    const tipo = document.getElementById('v-tipo').value;
+    const { L, q, x1, x2, pts } = leerCargas();
+    let E_GPa = 210, I_m4 = 0, pp = 0, info = '';
+    if (material === 'acero') {
+      E_GPa = parseFloat(document.getElementById('a-E').value) || 210;
+      const I_cm4 = parseFloat(document.getElementById('a-I').value) || 0;
+      I_m4 = I_cm4 * 1e-8;
+      info = `${document.getElementById('pp-label').innerText} · Ix=${I_cm4} cm⁴`;
+    } else {
+      E_GPa = parseFloat(document.getElementById('h-tipo').value) || 27.3;
+      const b_m = (parseFloat(document.getElementById('h-b').value) || 0) / 100;
+      const h_m = (parseFloat(document.getElementById('h-h').value) || 0) / 100;
+      const Ib = (b_m * Math.pow(h_m, 3)) / 12;
+      I_m4 = document.getElementById('h-fis').checked ? Ib * 0.5 : Ib;
+      if (document.getElementById('h-pp').checked) pp = b_m * h_m * 25;
+      info = `HA · ${(b_m*100).toFixed(0)}×${(h_m*100).toFixed(0)} cm` + (pp > 0 ? ` · PP=${pp.toFixed(2)} kN/m` : '');
+    }
+    const EI = (E_GPa * 1e6) * I_m4;
+    if (EI <= 0) return;
+    const dists = [];
+    if (q !== 0 && x2 > x1) dists.push({ w: q, a: x1, b: x2 });
+    if (pp !== 0) dists.push({ w: pp, a: 0, b: L });
+    let RA = 0, RB = 0, MA = 0, MB = 0;
+    if (tipo === 'voladizo') {
+      pts.forEach(p => { RA += p.v; MA -= p.v * p.x; });
+      dists.forEach(d => { const len = d.b - d.a, F = d.w * len; RA += F; MA -= F * (d.a + len / 2); });
+    } else if (tipo === 'biapoyada') {
+      pts.forEach(p => { RA += p.v * (L - p.x) / L; RB += p.v * p.x / L; });
+      dists.forEach(d => { const len = d.b - d.a, F = d.w * len, xc = d.a + len / 2; RA += F * (L - xc) / L; RB += F * xc / L; });
+    } else {
+      pts.forEach(p => { const a = p.x, b = L - p.x; MA -= p.v * a * b * b / (L * L); MB -= p.v * a * a * b / (L * L); });
+      dists.forEach(d => {
+        const steps = 100, dx = (d.b - d.a) / steps;
+        for (let i = 0; i < steps; i++) { const x = d.a + (i + 0.5) * dx, b = L - x, dP = d.w * dx; MA -= dP * x * b * b / (L * L); MB -= dP * x * x * b / (L * L); }
+      });
+      let sumP = 0, sumPx = 0;
+      pts.forEach(p => { sumP += p.v; sumPx += p.v * p.x; });
+      dists.forEach(d => { const F = d.w * (d.b - d.a); sumP += F; sumPx += F * (d.a + d.b) / 2; });
+      RB = (sumPx - MA + MB) / L; RA = sumP - RB;
+    }
+    const N = 200, dx = L / N;
+    const V = new Array(N + 1).fill(0), M = new Array(N + 1).fill(0);
+    let Vmax = 0, xV = 0, Mpos = 0, xMpos = 0, Mneg = 0, xMneg = 0;
+    for (let i = 0; i <= N; i++) {
+      const x = i * dx; let Vx = RA, Mx = MA + RA * x;
+      pts.forEach(p => { if (x >= p.x) { Vx -= p.v; Mx -= p.v * (x - p.x); } });
+      dists.forEach(d => { if (x > d.a) { const len = Math.min(x, d.b) - d.a, F = d.w * len; Vx -= F; Mx -= F * (x - (d.a + len / 2)); } });
+      V[i] = Vx; M[i] = Mx;
+      if (Math.abs(Vx) > Vmax) { Vmax = Math.abs(Vx); xV = x; }
+      if (Mx > Mpos) { Mpos = Mx; xMpos = x; }
+      if (Mx < Mneg) { Mneg = Mx; xMneg = x; }
+    }
+    const theta = new Array(N + 1).fill(0), y = new Array(N + 1).fill(0);
+    for (let i = 1; i <= N; i++) { theta[i] = theta[i - 1] - 0.5 * (M[i - 1] + M[i]) / EI * dx; y[i] = y[i - 1] + 0.5 * (theta[i - 1] + theta[i]) * dx; }
+    if (tipo === 'biapoyada') { const slopeCorr = -y[N] / L; for (let i = 0; i <= N; i++) y[i] += slopeCorr * (i * dx); }
+    const y_mm = y.map(val => val * 1000);
+    let fMax = 0, xf = 0;
+    for (let i = 0; i <= N; i++) { if (Math.abs(y_mm[i]) > fMax) { fMax = Math.abs(y_mm[i]); xf = i * dx; } }
+    const ratio = fMax > 0 ? Math.round((L * 1000) / fMax) : 9999;
+    document.getElementById('r-info').innerText = info;
+    document.getElementById('r-RA').innerText = `${RA.toFixed(2)} kN`;
+    document.getElementById('r-RB').innerText = tipo === 'voladizo' ? '—' : `${RB.toFixed(2)} kN`;
+    document.getElementById('r-V').innerText = `${Vmax.toFixed(2)} kN (x=${xV.toFixed(2)} m)`;
+    document.getElementById('r-Mpos').innerText = `${Mpos.toFixed(2)} kN·m (x=${xMpos.toFixed(2)} m)`;
+    document.getElementById('r-Mneg').innerText = `${Mneg.toFixed(2)} kN·m (x=${xMneg.toFixed(2)} m)`;
+    document.getElementById('r-f').innerText = `${fMax.toFixed(2)} mm (x=${xf.toFixed(2)} m)`;
+    const vEl = document.getElementById('r-verdict');
+    if (fMax === 0) { vEl.className = 'verdict ok'; vEl.innerText = 'Sin flecha'; }
+    else if (ratio >= 300) { vEl.className = 'verdict ok'; vEl.innerText = `Cumple L/300 (L/${ratio})`; }
+    else if (ratio >= 250) { vEl.className = 'verdict warn'; vEl.innerText = `Cumple L/250, no L/300 (L/${ratio})`; }
+    else { vEl.className = 'verdict err'; vEl.innerText = `No cumple L/250 (L/${ratio})`; }
+    document.getElementById('v-res').style.display = 'block';
+    document.getElementById('v-charts').style.display = 'block';
+    drawChart('svg-V', V, '#c84b18', 'rgba(200,75,24,0.14)', false, 'kN', 120);
+    drawChart('svg-M', M, '#1d4ed8', 'rgba(29,78,216,0.14)', true, 'kN·m', 120);
+    drawChart('svg-Y', y_mm, '#137333', 'rgba(19,115,51,0.12)', false, 'mm', 110);
+  }
+
+  /* ---- PILARES ---- */
+  function setModoCarga(modo) {
+    modoCarga = modo;
+    document.getElementById('btn-carga-dir').classList.toggle('active', modo === 'directa');
+    document.getElementById('btn-carga-trib').classList.toggle('active', modo === 'tributaria');
+    document.getElementById('bloque-directa').style.display = modo === 'directa' ? 'block' : 'none';
+    document.getElementById('bloque-tributaria').style.display = modo === 'tributaria' ? 'block' : 'none';
+  }
   function ceilStep(val, step) { return Math.ceil(val / step) * step; }
 
-  function emitir() {
-    const obra = document.getElementById('ref-obra').value.trim() || 'Sin referencia';
-    const elem = document.getElementById('ref-elem').value.trim() || 'Pilar';
-    const G = parseFloat(document.getElementById('p-G').value) || 0;
-    const Q = parseFloat(document.getElementById('p-Q').value) || 0;
-    const sigAdm = parseFloat(document.getElementById('ter-sadm').value) || 200;
-    const b_cm = parseFloat(document.getElementById('col-b').value) || 30;
-    const h_cm = parseFloat(document.getElementById('col-h').value) || 30;
-    const ha = document.getElementById('col-ha').value;
+  function dibujarEsquemaPilar(b_cm, h_cm, H_m, nBarras, phiL, phiT, lConf_cm, sConf_cm, nConf, lCent_cm, sCent_cm, nCent) {
+    const svg = document.getElementById('pilar-svg');
+    const colX = 145, colW = 68, topY = 36, botY = 276, colHpx = botY - topY;
+    const hConfPx = Math.max(46, Math.min(82, (lConf_cm / (H_m * 100)) * colHpx));
+    const yConfTop = topY + hConfPx, yConfBot = botY - hConfPx;
 
-    const Nserv = G + Q;
-    const Ned = 1.35 * G + 1.5 * Q;
-    const bMin = Math.min(b_cm, h_cm);
-    const Ac = b_cm * h_cm;
+    let s = '';
+    s += `<rect x="75" y="${topY - 18}" width="210" height="18" fill="#e6ebf0" stroke="#9aa8b6" stroke-width="1"/>`;
+    s += `<rect x="75" y="${botY}" width="210" height="22" fill="#e6ebf0" stroke="#9aa8b6" stroke-width="1"/>`;
+    s += `<text x="180" y="${botY + 15}" text-anchor="middle" font-size="10" fill="#5c6b7a" font-weight="bold">ZAPATA / CIMENTACIÓN</text>`;
+    s += `<rect x="${colX}" y="${topY}" width="${colW}" height="${colHpx}" fill="#fcfcfd" stroke="#14202b" stroke-width="2"/>`;
+    s += `<line x1="${colX + 9}" y1="${topY - 12}" x2="${colX + 9}" y2="${botY + 12}" stroke="#1d4ed8" stroke-width="2.5"/>`;
+    s += `<line x1="${colX + colW - 9}" y1="${topY - 12}" x2="${colX + colW - 9}" y2="${botY + 12}" stroke="#1d4ed8" stroke-width="2.5"/>`;
+    if (nBarras >= 6) s += `<line x1="${colX + colW/2}" y1="${topY - 12}" x2="${colX + colW/2}" y2="${botY + 12}" stroke="#1d4ed8" stroke-width="2"/>`;
+
+    const drawStirrups = (y1, y2, count) => {
+      for (let i = 0; i < count; i++) {
+        const y = count === 1 ? (y1 + y2) / 2 : y1 + (i / (count - 1)) * (y2 - y1);
+        s += `<line x1="${colX + 6}" y1="${y.toFixed(1)}" x2="${colX + colW - 6}" y2="${y.toFixed(1)}" stroke="#c84b18" stroke-width="2"/>`;
+      }
+    };
+    drawStirrups(topY + 8, yConfTop - 6, Math.min(8, nConf));
+    drawStirrups(yConfTop + 14, yConfBot - 14, Math.min(10, nCent));
+    drawStirrups(yConfBot + 6, botY - 8, Math.min(8, nConf));
+
+    const tagL = (y1, y2, txt, sub) => {
+      const ym = (y1 + y2) / 2;
+      s += `<line x1="128" y1="${y1}" x2="128" y2="${y2}" stroke="#5c6b7a" stroke-width="1"/>`;
+      s += `<line x1="123" y1="${y1}" x2="133" y2="${y1}" stroke="#5c6b7a" stroke-width="1"/>`;
+      s += `<line x1="123" y1="${y2}" x2="133" y2="${y2}" stroke="#5c6b7a" stroke-width="1"/>`;
+      s += `<text x="118" y="${ym - 2}" text-anchor="end" font-size="12" font-weight="bold" fill="#c84b18">${txt}</text>`;
+      s += `<text x="118" y="${ym + 12}" text-anchor="end" font-size="10" fill="#5c6b7a">${sub}</text>`;
+    };
+    tagL(topY, yConfTop, `${nConf}EØ${phiT}/${sConf_cm}`, `L = ${lConf_cm} cm`);
+    tagL(yConfTop, yConfBot, `${nCent}EØ${phiT}/${sCent_cm}`, `L = ${lCent_cm} cm`);
+    tagL(yConfBot, botY, `${nConf}EØ${phiT}/${sConf_cm}`, `L = ${lConf_cm} cm`);
+
+    s += `<line x1="232" y1="${topY}" x2="232" y2="${botY}" stroke="#14202b" stroke-width="1"/>`;
+    s += `<line x1="227" y1="${topY}" x2="237" y2="${topY}" stroke="#14202b" stroke-width="1"/>`;
+    s += `<line x1="227" y1="${botY}" x2="237" y2="${botY}" stroke="#14202b" stroke-width="1"/>`;
+    s += `<text x="240" y="${(topY + botY)/2 + 4}" font-size="11" font-weight="bold" fill="#14202b">H = ${(H_m * 100).toFixed(0)} cm</text>`;
+
+    const sx = 385, sy = 76, sw = 120, sh = 120;
+    s += `<text x="${sx + sw/2}" y="${sy - 14}" text-anchor="middle" font-size="12" font-weight="bold" fill="#14202b">SECCIÓN (${b_cm}×${h_cm} cm)</text>`;
+    s += `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" fill="#fcfcfd" stroke="#14202b" stroke-width="2"/>`;
+    s += `<rect x="${sx + 10}" y="${sy + 10}" width="${sw - 20}" height="${sh - 20}" fill="none" stroke="#c84b18" stroke-width="2" rx="3"/>`;
+    const corners = [[sx+15,sy+15],[sx+sw-15,sy+15],[sx+15,sy+sh-15],[sx+sw-15,sy+sh-15]];
+    if (nBarras >= 6) corners.push([sx+sw/2,sy+15],[sx+sw/2,sy+sh-15]);
+    if (nBarras >= 8) corners.push([sx+15,sy+sh/2],[sx+sw-15,sy+sh/2]);
+    corners.forEach(([cx, cy]) => { s += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#1d4ed8"/>`; });
+    s += `<text x="${sx + sw/2}" y="${sy + sh + 20}" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">${nBarras} Ø${phiL} mm</text>`;
+    s += `<text x="${sx + sw/2}" y="${sy + sh + 36}" text-anchor="middle" font-size="11" fill="#5c6b7a">Estribo Ø${phiT} mm</text>`;
+    svg.innerHTML = s;
+  }
+
+  function dibujarEsquemaZapata(lado_m, hZap_m, bCol_cm, nBarZap, phiZap, sepZap_cm) {
+    const svg = document.getElementById('zapata-svg');
+    const ladoCm = Math.round(lado_m * 100);
+    const hCm = Math.round(hZap_m * 100);
+    let s = '';
+    const zx = 45, zy = 108, zw = 220, zh = 76;
+    const pw = Math.max(36, Math.round((bCol_cm / ladoCm) * zw));
+    const px = zx + (zw - pw) / 2;
+
+    s += `<text x="${zx + zw/2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#14202b">SECCIÓN ZAPATA (${ladoCm}×${hCm} cm)</text>`;
+    s += `<rect x="${zx - 8}" y="${zy + zh}" width="${zw + 16}" height="14" fill="#dfe5eb" stroke="#9aa8b6" stroke-width="1"/>`;
+    s += `<text x="${zx + zw/2}" y="${zy + zh + 28}" text-anchor="middle" font-size="10" fill="#5c6b7a">H. limpieza 10 cm · Calzos ≥ 5 cm</text>`;
+    s += `<rect x="${zx}" y="${zy}" width="${zw}" height="${zh}" fill="#f4f6f8" stroke="#14202b" stroke-width="2"/>`;
+    s += `<rect x="${px}" y="${zy - 62}" width="${pw}" height="62" fill="#f4f6f8" stroke="#14202b" stroke-width="2"/>`;
+    s += `<path d="M ${px + 6} ${zy - 56} L ${px + 6} ${zy + zh - 16} L ${px - 18} ${zy + zh - 16}" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>`;
+    s += `<path d="M ${px + pw - 6} ${zy - 56} L ${px + pw - 6} ${zy + zh - 16} L ${px + pw + 18} ${zy + zh - 16}" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>`;
+    s += `<path d="M ${zx + 10} ${zy + zh - 36} L ${zx + 10} ${zy + zh - 11} L ${zx + zw - 10} ${zy + zh - 11} L ${zx + zw - 10} ${zy + zh - 36}" fill="none" stroke="#c84b18" stroke-width="3"/>`;
+    for (let i = 1; i <= 6; i++) {
+      const cx = zx + 18 + (i / 7) * (zw - 36);
+      s += `<circle cx="${cx}" cy="${zy + zh - 15}" r="2.2" fill="#c84b18"/>`;
+    }
+    s += `<polygon points="${zx+42},${zy+zh} ${zx+37},${zy+zh-9} ${zx+47},${zy+zh-9}" fill="#14202b"/>`;
+    s += `<polygon points="${zx+zw-42},${zy+zh} ${zx+zw-47},${zy+zh-9} ${zx+zw-37},${zy+zh-9}" fill="#14202b"/>`;
+    s += `<line x1="${zx - 16}" y1="${zy}" x2="${zx - 16}" y2="${zy + zh}" stroke="#14202b" stroke-width="1"/>`;
+    s += `<text x="${zx - 20}" y="${zy + zh/2 + 4}" text-anchor="end" font-size="10" font-weight="bold" fill="#14202b">${hCm}</text>`;
+    s += `<line x1="${zx}" y1="96" x2="${zx + zw}" y2="96" stroke="#14202b" stroke-width="1"/>`;
+    s += `<text x="${zx + zw/2}" y="90" text-anchor="middle" font-size="10" font-weight="bold" fill="#14202b">a = ${ladoCm} cm</text>`;
+
+    const plX = 360, plY = 48, plS = 152;
+    s += `<text x="${plX + plS/2}" y="22" text-anchor="middle" font-size="12" font-weight="bold" fill="#14202b">PLANTA (${ladoCm}×${ladoCm} cm)</text>`;
+    s += `<rect x="${plX}" y="${plY}" width="${plS}" height="${plS}" fill="#f4f6f8" stroke="#14202b" stroke-width="2"/>`;
+    const nDraw = Math.min(8, Math.max(4, nBarZap));
+    for (let i = 0; i < nDraw; i++) {
+      const pos = 12 + (i / (nDraw - 1)) * (plS - 24);
+      s += `<line x1="${plX + 8}" y1="${plY + pos}" x2="${plX + plS - 8}" y2="${plY + pos}" stroke="#c84b18" stroke-width="1.6"/>`;
+      s += `<line x1="${plX + pos}" y1="${plY + 8}" x2="${plX + pos}" y2="${plY + plS - 8}" stroke="#c84b18" stroke-width="1.6"/>`;
+    }
+    const pcS = Math.max(26, Math.round((bCol_cm / ladoCm) * plS));
+    const pcX = plX + (plS - pcS) / 2, pcY = plY + (plS - pcS) / 2;
+    s += `<rect x="${pcX}" y="${pcY}" width="${pcS}" height="${pcS}" fill="#dfe5eb" stroke="#1d4ed8" stroke-width="2"/>`;
+    s += `<text x="${plX + plS/2}" y="${plY + plS + 20}" text-anchor="middle" font-size="12" font-weight="bold" fill="#c84b18">${nBarZap} Ø${phiZap} c/${sepZap_cm} cm (ambas dir.)</text>`;
+    s += `<text x="${plX + plS/2}" y="${plY + plS + 34}" text-anchor="middle" font-size="10" fill="#5c6b7a">Patillas ≥ 20 cm en extremos</text>`;
+    svg.innerHTML = s;
+  }
+
+  function calcularPilar() {
+    let G = 0, Q = 0, Mx = 0, descCarga = '';
+    if (modoCarga === 'directa') {
+      G = parseFloat(document.getElementById('p-G').value) || 0;
+      Q = parseFloat(document.getElementById('p-Q').value) || 0;
+      Mx = parseFloat(document.getElementById('p-M').value) || 0;
+      descCarga = `Entrada directa: G = ${G.toFixed(1)} kN, Q = ${Q.toFixed(1)} kN, Mx = ${Mx.toFixed(1)} kN·m.`;
+    } else {
+      const area = parseFloat(document.getElementById('t-area').value) || 0;
+      const plantas = parseInt(document.getElementById('t-plantas').value) || 1;
+      const gPl = parseFloat(document.getElementById('t-g').value) || 0;
+      const qPl = parseFloat(document.getElementById('t-q').value) || 0;
+      G = area * plantas * gPl; Q = area * plantas * qPl;
+      descCarga = `Área tributaria ${area} m² × ${plantas} plantas (G = ${gPl}, Q = ${qPl} kN/m²) → G = ${G.toFixed(1)} kN, Q = ${Q.toFixed(1)} kN.`;
+    }
+
+    const Nserv = G + Q, Ned = 1.35 * G + 1.5 * Q;
+    const bCol_cm = parseFloat(document.getElementById('col-b').value) || 30;
+    const hCol_cm = parseFloat(document.getElementById('col-h').value) || 30;
+    const H_m = parseFloat(document.getElementById('col-H').value) || 3.0;
+    const bCol = bCol_cm / 100, hCol = hCol_cm / 100;
+    const bMin_cm = Math.min(bCol_cm, hCol_cm), bMax_cm = Math.max(bCol_cm, hCol_cm);
+    const Ac_cm2 = bCol_cm * hCol_cm;
+    const fck = parseFloat(document.getElementById('col-ha').value) || 30;
+    const acero = document.getElementById('col-acero').value;
+    const fyd = 500 / 1.15, fyd_kNcm2 = fyd / 10;
+    const sigAdm = parseFloat(document.getElementById('ter-sadm').value) || 200;
 
     const Areq = (1.08 * Nserv) / sigAdm;
     let lado = Math.max(0.8, ceilStep(Math.sqrt(Areq), 0.1));
-    let hZap = Math.max(0.45, ceilStep((lado - bMin/100) / 4, 0.05));
-    let ppZap = lado * lado * hZap * 25;
-    let sig = (Nserv + ppZap) / (lado * lado);
-    while (sig > sigAdm) {
-      lado = +(lado + 0.1).toFixed(2);
-      hZap = Math.max(0.45, ceilStep((lado - bMin/100) / 4, 0.05));
+    let hZap = Math.max(0.45, ceilStep((lado - Math.min(bCol, hCol)) / 4, 0.05));
+    let ppZap = lado * lado * hZap * 25, sigMax = 0;
+    for (let i = 0; i < 15; i++) {
       ppZap = lado * lado * hZap * 25;
-      sig = (Nserv + ppZap) / (lado * lado);
+      const Ntot = Nserv + ppZap;
+      const e = Mx > 0 ? Math.abs(Mx) / Ntot : 0;
+      if (e === 0) sigMax = Ntot / (lado * lado);
+      else if (e <= lado / 6) sigMax = (Ntot / (lado * lado)) * (1 + (6 * e) / lado);
+      else { const c = (lado / 2) - e; sigMax = c > 0 ? (2 * Ntot) / (3 * lado * c) : 99999; }
+      if (sigMax <= sigAdm) break;
+      lado = +(lado + 0.1).toFixed(2);
+      hZap = Math.max(0.45, ceilStep((lado - Math.min(bCol, hCol)) / 4, 0.05));
     }
+    const vuelo = (lado - Math.min(bCol, hCol)) / 2;
+    const tipoZapata = vuelo <= 2 * hZap ? 'Rígida (v ≤ 2h)' : 'Flexible (v > 2h)';
+    const volZap = lado * lado * hZap;
 
-    const fyd_kNcm2 = (500 / 1.15) / 10;
-    const As_min = Math.max((0.10 * Ned) / fyd_kNcm2, 0.002 * Ac);
-    let nBar = Math.max(4, Math.ceil(As_min / 1.131));
-    if (nBar % 2 !== 0) nBar++;
+    const dZap_m = Math.max(0.35, hZap - 0.07);
+    const vueloRef_m = vuelo + 0.15 * Math.min(bCol, hCol);
+    const Md_kNm = ((Ned / lado) * vueloRef_m * vueloRef_m) / 2;
+    const AsFlexZap_cm2 = (Md_kNm * 100) / (0.85 * dZap_m * 100 * fyd_kNcm2);
+    const cuantiaMinZap = acero === '500S' ? 0.001 : 0.0009;
+    const AsMinZap_cm2 = cuantiaMinZap * (lado * 100) * (hZap * 100);
+    const AsZap_cm2 = Math.max(AsFlexZap_cm2, AsMinZap_cm2);
+    const phiZap = 12, areaPhi12 = Math.PI * 1.2 * 1.2 / 4;
+    let nBarZap = Math.max(4, Math.ceil(AsZap_cm2 / areaPhi12));
+    const sepZap_cm = Math.min(30, Math.floor(((lado * 100) - 10) / (nBarZap - 1)));
+    nBarZap = Math.max(nBarZap, Math.ceil(((lado * 100) - 10) / sepZap_cm) + 1);
 
-    document.getElementById('out-ref').innerText = elem;
-    document.getElementById('r-nserv').innerText = `${Nserv.toFixed(1)} kN`;
-    document.getElementById('r-ned').innerText = `${Ned.toFixed(1)} kN`;
-    document.getElementById('r-zap').innerText = `${lado.toFixed(2)} × ${lado.toFixed(2)} × ${hZap.toFixed(2)} m`;
-    document.getElementById('r-sig').innerText = `${sig.toFixed(1)} / ${sigAdm} kN/m²`;
-    document.getElementById('r-as').innerText = `${nBar} Ø12 mm (${(nBar * 1.131).toFixed(2)} cm²)`;
+    const As_term1 = (0.10 * Ned) / fyd_kNcm2, As_term2 = 0.002 * Ac_cm2;
+    const As_min_cm2 = Math.max(As_term1, As_term2);
+    const e0_mm = Math.max((bMax_cm * 10) / 30, 20);
+    let nBarras = Math.max(4, Math.ceil(As_min_cm2 / areaPhi12));
+    if (nBarras % 2 !== 0) nBarras++;
+    const As_disp = nBarras * areaPhi12;
+    const phiL = 12, phiT = Math.max(6, Math.ceil(phiL / 4));
+    const sepMax_mm = Math.min(20 * phiL, bMin_cm * 10, 400);
 
-    const st = document.getElementById('r-stamp');
-    if (bMin < 25) {
-      st.className = 'stamp err';
-      st.innerText = `NO CUMPLE: b_min = ${bMin} cm < 25 cm`;
-    } else {
-      st.className = 'stamp';
-      st.innerText = 'CUMPLE · GEOMETRÍA Y TERRENO';
-    }
+    const H_cm = Math.round(H_m * 100);
+    const lConf_cm = Math.min(Math.round(H_cm * 0.3), Math.max(bMax_cm, Math.round(H_cm / 6), 50));
+    const lCent_cm = Math.max(20, H_cm - 2 * lConf_cm);
+    const sConf_cm = Math.min(10, Math.floor(sepMax_mm / 10));
+    const sCent_cm = Math.floor(sepMax_mm / 10);
+    const nConf = Math.max(3, Math.ceil(lConf_cm / sConf_cm) + 1);
+    const nCent = Math.max(2, Math.floor(lCent_cm / sCent_cm));
 
-    document.getElementById('r-folio').innerHTML = `
-      <h3>Nota justificativa — ${obra} (${elem})</h3>
-      <p><strong>1. Acciones de cálculo.</strong> Se combinan la carga permanente (G = ${G.toFixed(1)} kN) y la sobrecarga de uso (Q = ${Q.toFixed(1)} kN) con los coeficientes de seguridad parciales del <span class="cite">CTE DB-SE</span>.</p>
-      <div class="eq">N_Ed = 1,35 · ${G.toFixed(1)} + 1,50 · ${Q.toFixed(1)} = ${Ned.toFixed(1)} kN</div>
-      <p><strong>2. Comprobación en servicio del terreno.</strong> Con una zapata cuadrada de ${lado.toFixed(2)} m de lado y canto ${(hZap*100).toFixed(0)} cm (peso propio ${ppZap.toFixed(1)} kN), la presión transmitida al estrato cumple el límite admisible (<span class="cite">CTE DB-SE-C</span>).</p>
-      <div class="eq">σ = (${Nserv.toFixed(1)} + ${ppZap.toFixed(1)}) / ${lado.toFixed(2)}² = ${sig.toFixed(1)} kN/m² ≤ ${sigAdm} kN/m²</div>
-      <p><strong>3. Cuantía mínima en soporte.</strong> Para sección ${b_cm}×${h_cm} cm en hormigón HA-${ha} y acero B 500 S, se adopta la mayor cuantía entre el 10% del axil de cálculo y el 2‰ de la sección bruta (<span class="cite">Código Estructural, Anejo 19</span>), disponiendo un mínimo de 4 barras Ø12 mm.</p>
-      <div class="eq">As,min = max(0,10·${Ned.toFixed(1)} / 43,48 ; 0,002·${Ac}) = ${As_min.toFixed(2)} cm² → ${nBar} Ø12 mm</div>
+    document.getElementById('pr-Nserv').innerText = `${Nserv.toFixed(1)} kN`;
+    document.getElementById('pr-Ned').innerText = `${Ned.toFixed(1)} kN`;
+    document.getElementById('pr-zap').innerText = `${lado.toFixed(2)} × ${lado.toFixed(2)} × ${hZap.toFixed(2)} m`;
+    document.getElementById('pr-sig').innerText = `${sigMax.toFixed(1)} / ${sigAdm} kN/m²`;
+    document.getElementById('pr-parrilla').innerText = `${nBarZap} Ø${phiZap} c/${sepZap_cm} cm`;
+    document.getElementById('pr-asmin').innerText = `${nBarras} Ø${phiL} (${As_disp.toFixed(2)} cm²)`;
+    document.getElementById('pr-est').innerText = `${nConf}EØ${phiT}/${sConf_cm} · ${nCent}EØ${phiT}/${sCent_cm}`;
+
+    const vEl = document.getElementById('pr-verdict');
+    if (bMin_cm < 25) { vEl.className = 'verdict err'; vEl.innerText = `Atención: b_min = ${bMin_cm} cm < 25 cm (mínimo Código Estructural).`; }
+    else { vEl.className = 'verdict ok'; vEl.innerText = `Cumple · ${volZap.toFixed(2)} m³ de hormigón en zapata.`; }
+
+    document.getElementById('p-res').style.display = 'block';
+    document.getElementById('p-draw-box').style.display = 'block';
+    document.getElementById('p-zap-box').style.display = 'block';
+    dibujarEsquemaPilar(bCol_cm, hCol_cm, H_m, nBarras, phiL, phiT, lConf_cm, sConf_cm, nConf, lCent_cm, sCent_cm, nCent);
+    dibujarEsquemaZapata(lado, hZap, bCol_cm, nBarZap, phiZap, sepZap_cm);
+
+    document.getElementById('memoria-visual').innerHTML = `
+      <div class="mem-block">
+        <h3>1. Acciones <span>— CTE DB-SE-AE / DB-SE</span></h3>
+        <p class="mem-line">${descCarga}</p>
+        <div class="mem-eq">N_serv = ${Nserv.toFixed(1)} kN  |  N_Ed = 1,35·G + 1,50·Q = ${Ned.toFixed(1)} kN</div>
+      </div>
+
+      <div class="mem-block">
+        <h3>2. Zapata aislada <span>— CTE DB-SE-C / CE Anejo 19</span></h3>
+        <p class="mem-line">Dimensión: <strong>${lado.toFixed(2)} × ${lado.toFixed(2)} × ${hZap.toFixed(2)} m</strong> · ${tipoZapata} (v = ${vuelo.toFixed(2)} m)</p>
+        <div class="mem-eq">σ = (${Nserv.toFixed(1)} + ${ppZap.toFixed(1)}) / ${lado.toFixed(2)}² = ${sigMax.toFixed(1)} kN/m² ≤ ${sigAdm} kN/m²</div>
+        <p class="mem-line">Parrilla inferior: <strong>${nBarZap} Ø${phiZap} c/${sepZap_cm} cm</strong> en ambas direcciones (As,flex = ${AsFlexZap_cm2.toFixed(2)} cm², As,min = ${AsMinZap_cm2.toFixed(2)} cm², patilla ≥ 20 cm).</p>
+      </div>
+
+      <div class="mem-block">
+        <h3>3. Armado mínimo de pilar <span>— CE Anejo 19</span></h3>
+        <p class="mem-line">Sección ${bCol_cm}×${hCol_cm} cm (HA-${fck}, B ${acero}) · b_min = ${bMin_cm} cm → <span class="${bMin_cm >= 25 ? 'mem-ok' : 'mem-err'}">${bMin_cm >= 25 ? 'Cumple (≥ 25 cm)' : 'No cumple (< 25 cm)'}</span></p>
+        <div class="mem-eq">As,min = max(0,10·N_Ed/f_yd ; 0,002·A_c) = max(${As_term1.toFixed(2)} ; ${As_term2.toFixed(2)}) = ${As_min_cm2.toFixed(2)} cm²</div>
+        <p class="mem-line">Longitudinal: <strong>${nBarras} Ø${phiL} mm</strong> (${As_disp.toFixed(2)} cm²) · e₀ = ${e0_mm.toFixed(1)} mm</p>
+        <p class="mem-line">Estribos: <strong>${nConf}EØ${phiT}/${sConf_cm}</strong> (cabeza y pie) · <strong>${nCent}EØ${phiT}/${sCent_cm}</strong> (zona central)</p>
+      </div>
     `;
-
-    document.getElementById('salida').style.display = 'block';
+    memoriaTextoPlano = `MEMORIA PILAR Y ZAPATA (${bCol_cm}x${hCol_cm} cm, H=${H_m}m, HA-${fck}, B ${acero})\n1. ACCIONES (CTE DB-SE-AE / DB-SE): ${descCarga} N_serv=${Nserv.toFixed(1)} kN, N_Ed=${Ned.toFixed(1)} kN.\n2. ZAPATA AISLADA (CTE DB-SE-C / CE Anejo 19): ${lado.toFixed(2)}x${lado.toFixed(2)}x${hZap.toFixed(2)} m (PP=${ppZap.toFixed(1)} kN). sigma=${sigMax.toFixed(1)} <= ${sigAdm} kN/m2. ${tipoZapata}. Parrilla: ${nBarZap}Ø${phiZap} c/${sepZap_cm} cm ambas dir.\n3. ARMADO MINIMO PILAR (CE Anejo 19): ${nBarras}Ø${phiL}. Estribos: ${nConf}EØ${phiT}/${sConf_cm} (conf.) y ${nCent}EØ${phiT}/${sCent_cm} (central).`;
+    document.getElementById('p-mem-box').style.display = 'block';
   }
+
+  function copiarMemoria() {
+    if (navigator.clipboard) navigator.clipboard.writeText(memoriaTextoPlano).then(() => alert('Memoria copiada al portapapeles.'));
+  }
+
+  /* ---- CUBICAR / UNIDADES ---- */
+  function calcularCub() {
+    const l = parseFloat(document.getElementById('c-l').value) || 0;
+    const a = parseFloat(document.getElementById('c-a').value) || 0;
+    const h = parseFloat(document.getElementById('c-h').value) || 0;
+    const m = parseFloat(document.getElementById('c-m').value) || 0;
+    const g = parseFloat(document.getElementById('c-mat').value) || 25;
+    const vol = l * a * h * (1 + m / 100);
+    document.getElementById('r-vol').innerText = vol.toFixed(2) + ' m³';
+    document.getElementById('r-cubas').innerText = Math.ceil(vol / 8) + ' ud';
+    document.getElementById('r-pkn').innerText = (vol * g).toFixed(1) + ' kN';
+    document.getElementById('r-pt').innerText = (vol * g / 9.81).toFixed(2) + ' t';
+    document.getElementById('c-res').style.display = 'table';
+  }
+  function convertir() {
+    const val = parseFloat(document.getElementById('u-val').value) || 0;
+    const u = document.getElementById('u-unit').value;
+    let mpa = 0;
+    if (u === 'MPa') mpa = val;
+    else if (u === 'kNm2') mpa = val / 1000;
+    else if (u === 'kgcm2') mpa = val * 0.0980665;
+    else if (u === 'bar') mpa = val / 10;
+    document.getElementById('u-mpa').innerText = mpa.toFixed(4).replace(/\.?0+$/, '');
+    document.getElementById('u-knm2').innerText = (mpa * 1000).toFixed(2).replace(/\.?0+$/, '');
+    document.getElementById('u-kgcm2').innerText = (mpa / 0.0980665).toFixed(3).replace(/\.?0+$/, '');
+    document.getElementById('u-bar').innerText = (mpa * 10).toFixed(3).replace(/\.?0+$/, '');
+  }
+
+  dibujar();
+  convertir();
+  cargarPlantilla('triangulo');
 </script>
 </body>
 </html>
