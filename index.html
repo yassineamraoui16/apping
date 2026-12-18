@@ -68,7 +68,7 @@
     .view.active { display: block; animation: fadeIn 0.16s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* MENÚ PRINCIPAL LIMPIO Y DINÁMICO */
+    /* MENÚ PRINCIPAL CON ICONO TÉCNICO AL LADO */
     .menu-stack {
       display: flex;
       flex-direction: column;
@@ -79,11 +79,12 @@
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 15px 16px;
+      padding: 13px 15px;
       text-align: left;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       cursor: pointer;
       transition: border-color 0.15s, transform 0.1s;
     }
@@ -95,9 +96,24 @@
     }
     .nav-card.primary .nc-desc { color: #b7c5d2; }
     .nav-card.primary .nc-arrow { color: #f39c73; }
-    .nc-title { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+    .nc-left { display: flex; align-items: center; gap: 12px; }
+    .nc-icon {
+      width: 44px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f7f9;
+      border: 1px solid #e4e7eb;
+    }
+    .nav-card.primary .nc-icon {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.16);
+    }
+    .nc-title { font-size: 15.5px; font-weight: 700; margin-bottom: 2px; }
     .nc-desc { font-size: 12px; color: var(--muted); }
-    .nc-arrow { font-size: 18px; color: var(--muted); margin-left: 12px; font-weight: 400; }
+    .nc-arrow { font-size: 18px; color: var(--muted); font-weight: 400; flex-shrink: 0; }
 
     .menu-grid-2 {
       display: grid;
@@ -107,14 +123,27 @@
     .tool-tile {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 14px;
+      padding: 12px;
       text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       cursor: pointer;
       transition: border-color 0.15s, transform 0.1s;
     }
     .tool-tile:active { transform: scale(0.985); border-color: var(--accent); background: #fafbfc; }
-    .tt-title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
-    .tt-sub { font-size: 11.5px; color: var(--muted); }
+    .tt-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f7f9;
+      border: 1px solid #e4e7eb;
+    }
+    .tt-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 1px; }
+    .tt-sub { font-size: 11px; color: var(--muted); }
 
     /* PANELES INTERIORES */
     .box {
@@ -300,16 +329,18 @@
     }
     .modal-body { overflow-y: auto; padding: 10px 12px 18px 12px; }
 
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table.data-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 12px;
       font-variant-numeric: tabular-nums;
     }
     table.data-table th, table.data-table td {
       padding: 7px 6px;
       border-bottom: 1px solid #e4e7eb;
       text-align: left;
+      white-space: nowrap;
     }
     table.data-table th { font-size: 11px; color: var(--muted); background: #f5f7f9; }
     .custom-row { background: var(--accent-soft); }
@@ -369,7 +400,7 @@
     .verdict.warn { background: var(--warn-bg); color: var(--warn-ink); }
     .verdict.err { background: var(--err-bg); color: var(--err-ink); }
 
-    /* MEMORIA LIMPIA (SIN CAJAS NI BADGES) */
+    /* MEMORIA LIMPIA (EXPLICACIÓN -> RESULTADO) */
     .mem-block {
       padding: 12px 0;
       border-bottom: 1px solid #e4e7eb;
@@ -377,7 +408,7 @@
     .mem-block:first-child { padding-top: 2px; }
     .mem-block:last-child { border-bottom: none; padding-bottom: 2px; }
     .mem-block h3 {
-      margin: 0 0 6px 0;
+      margin: 0 0 5px 0;
       font-size: 13px;
       font-weight: 700;
       color: var(--ink);
@@ -398,9 +429,10 @@
       font-family: "Courier New", Courier, monospace;
       font-size: 12px;
       color: var(--ink);
-      margin: 4px 0 6px 0;
+      margin: 5px 0 6px 0;
       padding-left: 10px;
       border-left: 2px solid #d4dce3;
+      line-height: 1.5;
     }
     .mem-ok { color: #137333; font-weight: 700; }
     .mem-err { color: #c5221f; font-weight: 700; }
@@ -442,25 +474,79 @@
   <section id="view-menu" class="view active">
     <div class="menu-stack">
       <button class="nav-card primary" onclick="openView('porticos', 'Pórticos y Cerchas 2D')">
-        <div>
-          <div class="nc-title">Pórticos y Cerchas 2D</div>
-          <div class="nc-desc">Rejilla táctil, cargas Px/Py, reacciones y axiles</div>
+        <div class="nc-left">
+          <div class="nc-icon">
+            <svg width="34" height="28" viewBox="0 0 34 28" fill="none">
+              <polyline points="4,22 17,6 30,22" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="4" y1="22" x2="30" y2="22" stroke="#ffffff" stroke-width="2"/>
+              <line x1="17" y1="6" x2="17" y2="22" stroke="#f39c73" stroke-width="1.5"/>
+              <circle cx="4" cy="22" r="2.2" fill="#f39c73"/>
+              <circle cx="30" cy="22" r="2.2" fill="#f39c73"/>
+              <circle cx="17" cy="6" r="2.2" fill="#f39c73"/>
+            </svg>
+          </div>
+          <div>
+            <div class="nc-title">Pórticos y Cerchas 2D</div>
+            <div class="nc-desc">Rejilla táctil, cargas Px/Py, reacciones y axiles</div>
+          </div>
+        </div>
+        <span class="nc-arrow">›</span>
+      </button>
+
+      <button class="nav-card" onclick="openView('muros', 'Muros de Contención')">
+        <div class="nc-left">
+          <div class="nc-icon">
+            <svg width="34" height="28" viewBox="0 0 34 28" fill="none">
+              <polygon points="10,4 14,4 16,22 6,22" fill="#e6ebf0" stroke="#14202b" stroke-width="1.6"/>
+              <rect x="3" y="22" width="22" height="4" fill="#d4dce3" stroke="#14202b" stroke-width="1.5"/>
+              <line x1="14" y1="8" x2="29" y2="8" stroke="#c84b18" stroke-width="1.2"/>
+              <polygon points="17,12 28,22 17,22" fill="rgba(200,75,24,0.22)" stroke="#c84b18" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="nc-title">Muros de Contención</div>
+            <div class="nc-desc">Empujes Coulomb, tramos en z y armado escalonado</div>
+          </div>
         </div>
         <span class="nc-arrow">›</span>
       </button>
 
       <button class="nav-card" onclick="openView('vigas', 'Vigas 1D')">
-        <div>
-          <div class="nc-title">Vigas 1D</div>
-          <div class="nc-desc">Acero, hormigón, cargas parciales y leyes V / M / f</div>
+        <div class="nc-left">
+          <div class="nc-icon">
+            <svg width="34" height="26" viewBox="0 0 34 26" fill="none">
+              <line x1="3" y1="13" x2="31" y2="13" stroke="#14202b" stroke-width="3"/>
+              <polygon points="5,14 2,20 8,20" fill="#5c6b7a"/>
+              <polygon points="29,14 26,20 32,20" fill="#5c6b7a"/>
+              <line x1="10" y1="4" x2="10" y2="10" stroke="#c84b18" stroke-width="1.6"/>
+              <line x1="17" y1="4" x2="17" y2="10" stroke="#c84b18" stroke-width="1.6"/>
+              <line x1="24" y1="4" x2="24" y2="10" stroke="#c84b18" stroke-width="1.6"/>
+              <line x1="10" y1="4" x2="24" y2="4" stroke="#c84b18" stroke-width="1.4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="nc-title">Vigas 1D</div>
+            <div class="nc-desc">Acero, hormigón, cargas parciales y leyes V / M / f</div>
+          </div>
         </div>
         <span class="nc-arrow">›</span>
       </button>
 
       <button class="nav-card" onclick="openView('pilares', 'Pilares y Zapatas')">
-        <div>
-          <div class="nc-title">Pilares y Zapatas</div>
-          <div class="nc-desc">Bajada, parrilla comercial, planos y memoria CTE / CE</div>
+        <div class="nc-left">
+          <div class="nc-icon">
+            <svg width="34" height="28" viewBox="0 0 34 28" fill="none">
+              <rect x="13" y="3" width="8" height="15" stroke="#14202b" stroke-width="1.8" fill="#ffffff"/>
+              <rect x="5" y="18" width="24" height="7" stroke="#14202b" stroke-width="1.8" fill="#e6ebf0"/>
+              <line x1="7" y1="22.5" x2="27" y2="22.5" stroke="#c84b18" stroke-width="1.6"/>
+              <line x1="15.5" y1="5" x2="15.5" y2="20" stroke="#1d4ed8" stroke-width="1.1"/>
+              <line x1="18.5" y1="5" x2="18.5" y2="20" stroke="#1d4ed8" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <div>
+            <div class="nc-title">Pilares y Zapatas</div>
+            <div class="nc-desc">Bajada, parrilla comercial, planos y memoria CTE / CE</div>
+          </div>
         </div>
         <span class="nc-arrow">›</span>
       </button>
@@ -468,18 +554,139 @@
 
     <div class="menu-grid-2">
       <button class="tool-tile" onclick="openView('cubicar', 'Cubicación')">
-        <div class="tt-title">Cubicación</div>
-        <div class="tt-sub">m³, merma, cubas y peso</div>
+        <div class="tt-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,3 20,7.5 12,12 4,7.5" stroke="#14202b" stroke-width="1.6" fill="#e6ebf0"/>
+            <polygon points="4,7.5 12,12 12,21 4,16.5" stroke="#14202b" stroke-width="1.6" fill="#ffffff"/>
+            <polygon points="20,7.5 12,12 12,21 20,16.5" stroke="#14202b" stroke-width="1.6" fill="#d4dce3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="tt-title">Cubicación</div>
+          <div class="tt-sub">m³, merma, cubas</div>
+        </div>
       </button>
 
       <button class="tool-tile" onclick="openView('unidades', 'Unidades')">
-        <div class="tt-title">Unidades</div>
-        <div class="tt-sub">MPa, kN/m², kg/cm² y bar</div>
+        <div class="tt-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M5 9h13m0 0-3-3m3 3-3 3" stroke="#c84b18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 15H6m0 0 3-3m-3 3 3 3" stroke="#14202b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="tt-title">Unidades</div>
+          <div class="tt-sub">MPa, kN/m², bar</div>
+        </div>
       </button>
     </div>
   </section>
 
-  <!-- VISTA 0: PÓRTICOS Y CERCHAS 2D (SNAP-TO-GRID) -->
+  <!-- VISTA: MUROS DE CONTENCIÓN -->
+  <section id="view-muros" class="view">
+    <div class="diagram-wrap">
+      <svg id="muro-svg" viewBox="0 0 600 250"></svg>
+    </div>
+
+    <div class="box">
+      <div class="box-title">
+        <span>Datos de entrada</span>
+        <span>Valores de ejemplo: Hoja1</span>
+      </div>
+      <div class="box-body">
+        <div class="grid-3">
+          <div class="field"><label>γ terreno (kN/m³)</label><input type="number" id="m-gamma" value="20" step="0.5" oninput="dibujarMuroEsquema()"></div>
+          <div class="field"><label>φ' rozamiento (°)</label><input type="number" id="m-phi" value="30" step="1" oninput="dibujarMuroEsquema()"></div>
+          <div class="field"><label>q sobrecarga (kN/m²)</label><input type="number" id="m-q" value="10" step="1" oninput="dibujarMuroEsquema()"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Altura H (m)</label><input type="number" id="m-H" value="9.55" step="0.05" oninput="dibujarMuroEsquema()"></div>
+          <div class="field"><label>α muro (°)</label><input type="number" id="m-alpha" value="90" step="1" oninput="dibujarMuroEsquema()"></div>
+          <div class="field"><label>δ roz. muro (°)</label><input type="number" id="m-delta" value="0" step="1" oninput="dibujarMuroEsquema()"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>β talud (°)</label><input type="number" id="m-beta" value="0" step="1" oninput="dibujarMuroEsquema()"></div>
+          <div class="field"><label>t_c coronación (m)</label><input type="number" id="m-tc" value="0.30" step="0.05" oninput="dibujarMuroEsquema()"></div>
+          <div class="field"><label>t_b base alzado (m)</label><input type="number" id="m-tb" value="0.80" step="0.05" oninput="dibujarMuroEsquema()"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label>Ancho b (m)</label><input type="number" id="m-b" value="1.00" step="0.1" oninput="dibujarMuroEsquema()"></div>
+          <div class="field">
+            <label>Hormigón fck</label>
+            <select id="m-ha">
+              <option value="25">HA-25</option>
+              <option value="30" selected>HA-30</option>
+              <option value="35">HA-35</option>
+              <option value="40">HA-40</option>
+            </select>
+          </div>
+          <div class="field"><label>Recubrim. r (cm)</label><input type="number" id="m-r" value="6" step="0.5"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Mayoración γ_F</label><input type="number" id="m-gf" value="1.50" step="0.05"></div>
+          <div class="field">
+            <label>Ø barra principal</label>
+            <select id="m-diamb">
+              <option value="12">Ø12 mm</option>
+              <option value="16" selected>Ø16 mm</option>
+              <option value="20">Ø20 mm</option>
+              <option value="25">Ø25 mm</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-calc" onclick="calcularMuro()">Calcular leyes por tramos y armado</button>
+      </div>
+    </div>
+
+    <div class="box" id="m-res-box" style="display:none;">
+      <div class="box-title">
+        <span>Resumen en base (z = 0)</span>
+        <span id="m-res-tag"></span>
+      </div>
+      <table class="res-table">
+        <tr><td class="lbl">Coeficiente activo K<sub>a</sub> (Coulomb)</td><td class="val" id="mr-ka">-</td></tr>
+        <tr><td class="lbl">Presión en base / coronación</td><td class="val" id="mr-p">-</td></tr>
+        <tr><td class="lbl">Cortante en base V(0)</td><td class="val" id="mr-v">-</td></tr>
+        <tr><td class="lbl">Momento en base M(0)</td><td class="val" id="mr-m">-</td></tr>
+        <tr><td class="lbl">Armado en base (trasdós)</td><td class="val" id="mr-arm">-</td></tr>
+      </table>
+      <div id="mr-verdict" class="verdict ok">-</div>
+    </div>
+
+    <div class="box" id="m-table-box" style="display:none;">
+      <div class="box-title">
+        <span>Tabla por tramos (10 intervalos en altura z)</span>
+        <span>z = 0 base</span>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>z (m)</th>
+              <th>p (kN/m²)</th>
+              <th>V (kN)</th>
+              <th>M (kN·m)</th>
+              <th>d (cm)</th>
+              <th>As (cm²)</th>
+              <th>Armado</th>
+              <th>V<sub>d</sub> ≤ V<sub>Rd,c</sub></th>
+            </tr>
+          </thead>
+          <tbody id="m-tramos-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="box" id="m-steps-box" style="display:none;">
+      <div class="box-title">
+        <span>Desarrollo paso a paso</span>
+        <span>Explicación → Resultado</span>
+      </div>
+      <div class="box-body" id="m-steps"></div>
+    </div>
+  </section>
+
+  <!-- VISTA 0: PÓRTICOS Y CERCHAS 2D -->
   <section id="view-porticos" class="view">
     <div class="box">
       <div class="box-title">
@@ -870,16 +1077,248 @@
     document.getElementById('header-sub').style.display = id === 'menu' ? 'inline' : 'none';
     document.getElementById('btn-back').style.display = id === 'menu' ? 'none' : 'inline-block';
     if (id === 'porticos') dibujarLienzo();
+    if (id === 'muros') dibujarMuroEsquema();
     window.scrollTo(0, 0);
   }
 
-  /* ---- PÓRTICOS Y CERCHAS 2D (SNAP-TO-GRID + AUTO-ZOOM + COLORES) ---- */
+  /* ---- MUROS DE CONTENCIÓN ---- */
+  function dibujarMuroEsquema() {
+    const svg = document.getElementById('muro-svg');
+    const H = parseFloat(document.getElementById('m-H').value) || 9.55;
+    const tc = parseFloat(document.getElementById('m-tc').value) || 0.3;
+    const tb = parseFloat(document.getElementById('m-tb').value) || 0.8;
+    const q = parseFloat(document.getElementById('m-q').value) || 0;
+    const gamma = parseFloat(document.getElementById('m-gamma').value) || 20;
+    const phi = parseFloat(document.getElementById('m-phi').value) || 30;
+    const beta = parseFloat(document.getElementById('m-beta').value) || 0;
+    const alpha = parseFloat(document.getElementById('m-alpha').value) || 90;
+    const delta = parseFloat(document.getElementById('m-delta').value) || 0;
+
+    const topY = 58, botY = 198, wallX = 215;
+    const tcPx = 18, tbPx = 38;
+    const betaRad = beta * Math.PI / 180;
+    const taludY = Math.max(20, topY - Math.tan(betaRad) * 140);
+
+    let s = '';
+    // Terreno relleno
+    s += `<polygon points="${wallX + tcPx},${topY} 440,${taludY} 440,${botY} ${wallX + tbPx},${botY}" fill="#f0ece3" stroke="none"/>`;
+    s += `<line x1="${wallX + tcPx}" y1="${topY}" x2="440" y2="${taludY}" stroke="#7b6f5c" stroke-width="1.8"/>`;
+
+    // Muro y zapata
+    s += `<polygon points="${wallX},${topY} ${wallX + tcPx},${topY} ${wallX + tbPx},${botY} ${wallX},${botY}" fill="#dce3ea" stroke="#14202b" stroke-width="2"/>`;
+    s += `<rect x="${wallX - 48}" y="${botY}" width="165" height="22" fill="#dce3ea" stroke="#14202b" stroke-width="2"/>`;
+
+    // Cota H
+    s += `<line x1="${wallX - 24}" y1="${topY}" x2="${wallX - 24}" y2="${botY}" stroke="#14202b" stroke-width="1.1"/>`;
+    s += `<line x1="${wallX - 29}" y1="${topY}" x2="${wallX - 19}" y2="${topY}" stroke="#14202b" stroke-width="1.1"/>`;
+    s += `<line x1="${wallX - 29}" y1="${botY}" x2="${wallX - 19}" y2="${botY}" stroke="#14202b" stroke-width="1.1"/>`;
+    s += `<text x="${wallX - 30}" y="${(topY + botY)/2 + 4}" text-anchor="end" font-size="11.5" font-weight="bold" fill="#14202b">H = ${H} m</text>`;
+
+    // Cotas tc y tb
+    s += `<text x="${wallX + tcPx/2}" y="${topY - 8}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14202b">t_c=${tc}m</text>`;
+    s += `<text x="${wallX + tbPx/2}" y="${botY + 37}" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#14202b">t_b=${tb}m</text>`;
+
+    // Sobrecarga q
+    if (q > 0) {
+      for (let i = 0; i < 4; i++) {
+        const ax = wallX + tcPx + 35 + i * 32;
+        s += `<line x1="${ax}" y1="${topY - 26}" x2="${ax}" y2="${topY - 4}" stroke="#1d4ed8" stroke-width="1.8"/>`;
+        s += `<polygon points="${ax},${topY - 2} ${ax-3.5},${topY - 9} ${ax+3.5},${topY - 9}" fill="#1d4ed8"/>`;
+      }
+      s += `<text x="${wallX + tcPx + 84}" y="${topY - 31}" text-anchor="middle" font-size="11" font-weight="bold" fill="#1d4ed8">q = ${q} kN/m²</text>`;
+    }
+
+    // Diagrama de empuje (esquema)
+    const pTopX = wallX + tcPx + 22;
+    const pBotX = wallX + tbPx + 85;
+    s += `<polygon points="${wallX + tcPx},${topY} ${pTopX},${topY} ${pBotX},${botY} ${wallX + tbPx},${botY}" fill="rgba(200,75,24,0.18)" stroke="#c84b18" stroke-width="1.5"/>`;
+    s += `<text x="${pBotX - 28}" y="${botY - 8}" font-size="10.5" font-weight="bold" fill="#c84b18">p(z)</text>`;
+
+    // Datos del terreno en la zona de relleno
+    s += `<text x="454" y="96" font-size="11.5" font-weight="bold" fill="#14202b">Terreno</text>`;
+    s += `<text x="454" y="114" font-size="11" fill="#5c6b7a">γ = ${gamma} kN/m³</text>`;
+    s += `<text x="454" y="130" font-size="11" fill="#5c6b7a">φ' = ${phi}°</text>`;
+    s += `<text x="454" y="146" font-size="11" fill="#5c6b7a">α = ${alpha}° · δ = ${delta}°</text>`;
+    s += `<text x="454" y="162" font-size="11" fill="#5c6b7a">β = ${beta}°</text>`;
+
+    // Eje z
+    s += `<line x1="120" y1="${botY}" x2="120" y2="${topY + 10}" stroke="#5c6b7a" stroke-width="1.2"/>`;
+    s += `<polygon points="120,${topY + 4} 116,${topY + 12} 124,${topY + 12}" fill="#5c6b7a"/>`;
+    s += `<text x="114" y="${botY + 3}" text-anchor="end" font-size="10" fill="#5c6b7a">z = 0</text>`;
+    s += `<text x="114" y="${topY + 12}" text-anchor="end" font-size="10" fill="#5c6b7a">z = H</text>`;
+
+    svg.innerHTML = s;
+  }
+
+  function calcularMuro() {
+    dibujarMuroEsquema();
+    const gamma = parseFloat(document.getElementById('m-gamma').value) || 20;
+    const phiDeg = parseFloat(document.getElementById('m-phi').value) || 30;
+    const q = parseFloat(document.getElementById('m-q').value) || 0;
+    const H = parseFloat(document.getElementById('m-H').value) || 9.55;
+    const alphaDeg = parseFloat(document.getElementById('m-alpha').value) || 90;
+    const deltaDeg = parseFloat(document.getElementById('m-delta').value) || 0;
+    const betaDeg = parseFloat(document.getElementById('m-beta').value) || 0;
+    const tc = parseFloat(document.getElementById('m-tc').value) || 0.3;
+    const tb = parseFloat(document.getElementById('m-tb').value) || 0.8;
+    const b = parseFloat(document.getElementById('m-b').value) || 1.0;
+    const fck = parseFloat(document.getElementById('m-ha').value) || 30;
+    const r_cm = parseFloat(document.getElementById('m-r').value) || 6;
+    const gf = parseFloat(document.getElementById('m-gf').value) || 1.5;
+    const diam = parseInt(document.getElementById('m-diamb').value) || 16;
+
+    const toRad = d => d * Math.PI / 180;
+    const a = toRad(alphaDeg), phi = toRad(phiDeg), del = toRad(deltaDeg), bet = toRad(betaDeg);
+
+    // Paso 2: Ka por Coulomb
+    const num = Math.pow(Math.sin(a + phi), 2);
+    const sinA2 = Math.pow(Math.sin(a), 2);
+    const inner = (Math.sin(phi + del) * Math.sin(phi - bet)) / (Math.sin(a - del) * Math.sin(a + bet));
+    const Ka = inner >= 0 ? num / (sinA2 * Math.pow(1 + Math.sqrt(inner), 2)) : Math.pow(Math.tan(Math.PI/4 - phi/2), 2);
+
+    const fcd = fck / 1.5;
+    const fyd = 500 / 1.15;
+    const aPhi_cm2 = Math.PI * (diam/10) * (diam/10) / 4;
+
+    const tbBody = document.getElementById('m-tramos-body');
+    tbBody.innerHTML = '';
+
+    let p0 = 0, pH = 0, V0 = 0, M0 = 0, arm0 = '', okAll = true;
+    let sampleMid = null;
+
+    for (let i = 0; i <= 10; i++) {
+      const z = (H / 10) * i;
+      const h = H - z; // profundidad desde coronación
+      const p = Ka * (gamma * h + q);
+      const V = b * (Ka * q * h + 0.5 * Ka * gamma * h * h);
+      const M = b * (Ka * q * h * h / 2 + Ka * gamma * h * h * h / 6);
+
+      const t_m = tb - (tb - tc) * (z / H);
+      const d_m = Math.max(0.1, t_m - r_cm / 100);
+      const d_cm = d_m * 100;
+      const d_mm = d_m * 1000;
+      const b_mm = b * 1000;
+
+      const Md_kNm = gf * M;
+      const Vd_kN = gf * V;
+      const Md_Nmm = Md_kNm * 1e6;
+
+      // Flexión simple
+      const mu = Md_Nmm / (b_mm * d_mm * d_mm * fcd);
+      let As_mm2 = 0, warnFlex = false;
+      if (mu < 0.252) {
+        const omega = 1 - Math.sqrt(1 - 2 * mu);
+        As_mm2 = omega * b_mm * d_mm * (fcd / fyd);
+      } else {
+        warnFlex = true;
+        As_mm2 = Md_Nmm / (0.85 * d_mm * fyd);
+      }
+      const AsMin_mm2 = 0.0012 * b_mm * (t_m * 1000);
+      const AsDisp_mm2 = Math.max(As_mm2, AsMin_mm2);
+      const As_cm2 = AsDisp_mm2 / 100;
+
+      // Separación comercial
+      const sep_cm = Math.min(25, Math.max(7.5, Math.floor((b * 100 * aPhi_cm2) / As_cm2)));
+      const armTxt = `Ø${diam} c/${sep_cm}`;
+
+      // Cortante sin estribos (CE Anejo 19)
+      const k = Math.min(1 + Math.sqrt(200 / d_mm), 2.0);
+      const rho_l = Math.min(AsDisp_mm2 / (b_mm * d_mm), 0.02);
+      const VRdc_N = ((0.18 / 1.5) * k * Math.pow(100 * rho_l * fck, 1/3)) * b_mm * d_mm;
+      const VRdc_kN = VRdc_N / 1000;
+      const okV = Vd_kN <= VRdc_kN && !warnFlex;
+      if (!okV) okAll = false;
+
+      if (i === 0) { p0 = p; V0 = V; M0 = M; arm0 = armTxt; }
+      if (i === 10) { pH = p; }
+      if (i === 5) { sampleMid = { z, h, p, V, M, t_m, d_cm, Md_kNm, Vd_kN, mu, As_cm2, AsMin_mm2: AsMin_mm2/100, armTxt, VRdc_kN }; }
+
+      tbBody.innerHTML += `<tr>
+        <td><strong>${z.toFixed(2)}</strong></td>
+        <td>${p.toFixed(2)}</td>
+        <td>${V.toFixed(1)}</td>
+        <td>${M.toFixed(1)}</td>
+        <td>${d_cm.toFixed(1)}</td>
+        <td>${As_cm2.toFixed(2)}</td>
+        <td><strong>${armTxt}</strong></td>
+        <td class="${okV ? 'mem-ok' : 'mem-err'}">${okV ? 'OK' : 'NO'} (${VRdc_kN.toFixed(0)})</td>
+      </tr>`;
+    }
+
+    document.getElementById('m-res-tag').innerText = `b = ${b.toFixed(2)} m · HA-${fck}`;
+    document.getElementById('mr-ka').innerText = Ka.toFixed(4);
+    document.getElementById('mr-p').innerText = `${p0.toFixed(2)} / ${pH.toFixed(2)} kN/m²`;
+    document.getElementById('mr-v').innerText = `${V0.toFixed(2)} kN`;
+    document.getElementById('mr-m').innerText = `${M0.toFixed(2)} kN·m`;
+    document.getElementById('mr-arm').innerText = arm0;
+
+    const vd = document.getElementById('mr-verdict');
+    if (okAll) {
+      vd.className = 'verdict ok';
+      vd.innerText = 'Cumple flexión y cortante en los 10 tramos.';
+    } else {
+      vd.className = 'verdict err';
+      vd.innerText = 'Algún tramo cerca de la base no cumple cortante o ductilidad: aumenta t_b.';
+    }
+
+    // Memoria paso a paso: EXPLICACIÓN -> RESULTADO
+    const mid = sampleMid;
+    document.getElementById('m-steps').innerHTML = `
+      <div class="mem-block">
+        <h3>Paso 1 · Datos de partida</h3>
+        <p class="mem-line">Se define la geometría del muro y las propiedades del relleno para calcular el empuje activo en un ancho de <strong>b = ${b.toFixed(2)} m</strong>.</p>
+        <div class="mem-eq">γ = ${gamma} kN/m³ | φ' = ${phiDeg}° | q = ${q} kN/m² | H = ${H} m | α = ${alphaDeg}° | δ = ${deltaDeg}° | β = ${betaDeg}°</div>
+      </div>
+
+      <div class="mem-block">
+        <h3>Paso 2 · Coeficiente de empuje activo (K<sub>a</sub>) — Coulomb</h3>
+        <p class="mem-line">Se aplica la fórmula general de Coulomb. Con α = 90°, δ = 0° y β = 0° coincide exactamente con Rankine.</p>
+        <div class="mem-eq">K_a = sin²(α+φ') / [sin²(α) · (1 + √(sin(φ'+δ)·sin(φ'-β) / (sin(α-δ)·sin(α+β))))²]<br>→ <strong>K_a = ${Ka.toFixed(4)}</strong></div>
+      </div>
+
+      <div class="mem-block">
+        <h3>Paso 3 · Presión horizontal p(z)</h3>
+        <p class="mem-line">Midiendo <em>z</em> desde la base (z = 0) hasta coronación (z = H), la presión combina el triángulo de tierras y el rectángulo de sobrecarga.</p>
+        <div class="mem-eq">p(z) = K_a · [γ·(H − z) + q]<br>→ Base (z = 0): <strong>p = ${p0.toFixed(2)} kN/m²</strong> · Coronación (z = H): <strong>p = ${pH.toFixed(2)} kN/m²</strong></div>
+      </div>
+
+      <div class="mem-block">
+        <h3>Paso 4 · Cortante V(z) y Momento M(z)</h3>
+        <p class="mem-line">Con <em>h = H − z</em> por encima de cada cota, integramos las presiones y multiplicamos por el ancho <em>b</em>.</p>
+        <div class="mem-eq">En la base (z = 0, h = ${H} m):<br>→ <strong>V(0) = ${V0.toFixed(2)} kN</strong>  |  <strong>M(0) = ${M0.toFixed(2)} kN·m</strong><br>A mitad de altura (z = ${mid.z.toFixed(2)} m, h = ${mid.h.toFixed(2)} m):<br>→ <strong>V = ${mid.V.toFixed(2)} kN</strong>  |  <strong>M = ${mid.M.toFixed(2)} kN·m</strong> (${((1 - mid.M/M0)*100).toFixed(0)}% menos que en base)</div>
+      </div>
+
+      <div class="mem-block">
+        <h3>Paso 5 · Mayoración (ELU)</h3>
+        <p class="mem-line">Para armar el hormigón pasamos de servicio a cálculo multiplicando por γ<sub>F</sub> = ${gf.toFixed(2)}.</p>
+        <div class="mem-eq">M_d(z = ${mid.z.toFixed(2)}) = ${gf.toFixed(2)} · ${mid.M.toFixed(2)} = <strong>${mid.Md_kNm.toFixed(2)} kN·m</strong>  |  V_d = <strong>${mid.Vd_kN.toFixed(2)} kN</strong></div>
+      </div>
+
+      <div class="mem-block">
+        <h3>Paso 6 · Canto útil y flexión simple (ejemplo en z = ${mid.z.toFixed(2)} m)</h3>
+        <p class="mem-line">El espesor disminuye linealmente de t<sub>b</sub> = ${tb} m a t<sub>c</sub> = ${tc} m. Restando el recubrimiento r = ${r_cm} cm obtenemos d(z), y con f<sub>cd</sub> = ${fcd.toFixed(2)} MPa y f<sub>yd</sub> = ${fyd.toFixed(2)} MPa calculamos el acero.</p>
+        <div class="mem-eq">t = ${mid.t_m.toFixed(2)} m → d = ${mid.d_cm.toFixed(1)} cm · μ = ${mid.mu.toFixed(4)}<br>→ <strong>A_s = ${mid.As_cm2.toFixed(2)} cm²</strong> (mínimo geométrico ${mid.AsMin_mm2.toFixed(2)} cm²) → Armado: <strong>${mid.armTxt}</strong></div>
+      </div>
+
+      <div class="mem-block">
+        <h3>Paso 7 · Cortante sin estribos (V<sub>Rd,c</sub>)</h3>
+        <p class="mem-line">En cada cota comprobamos que el hormigón resiste el cortante mayorado sin necesidad de estribos.</p>
+        <div class="mem-eq">En z = ${mid.z.toFixed(2)} m: V_d = ${mid.Vd_kN.toFixed(2)} kN ≤ V_Rd,c = ${mid.VRdc_kN.toFixed(2)} kN → <span class="${mid.Vd_kN <= mid.VRdc_kN ? 'mem-ok' : 'mem-err'}">${mid.Vd_kN <= mid.VRdc_kN ? 'CUMPLE' : 'NO CUMPLE'}</span></div>
+      </div>
+    `;
+
+    document.getElementById('m-res-box').style.display = 'block';
+    document.getElementById('m-table-box').style.display = 'block';
+    document.getElementById('m-steps-box').style.display = 'block';
+  }
+
+  /* ---- PÓRTICOS Y CERCHAS 2D ---- */
   const GRID_COLS = 10, GRID_ROWS = 6, GPAD = 50, GSTEP = 50;
   let fTool = 'bar';
-  let fLabelMode = 'id';   // 'none' | 'id' | 'val'
-  let fZoomMode = 'grid';  // 'grid' | 'fit'
-  let fNodes = []; // { id, x, y, sup: 'none'|'pin'|'roller'|'fix', fx: 0, fy: 0 }
-  let fBars = [];  // { a, b }
+  let fLabelMode = 'id';
+  let fZoomMode = 'grid';
+  let fNodes = [];
+  let fBars = [];
   let fPendingNode = null;
   let fNextId = 1;
   let fLastReac = [];
@@ -1701,6 +2140,7 @@
   }
 
   dibujar();
+  dibujarMuroEsquema();
   convertir();
   cargarPlantilla('triangulo');
 </script>
