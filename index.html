@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8">no e
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#14202b">
@@ -446,8 +446,711 @@
 
     .legal { font-size: 11px; color: var(--muted); text-align: center; margin: 18px 0 4px 0; }
   </style>
+  <style>
+    /* VECTRA | REDISEÑO PROFESIONAL */
+
+    :root {
+      --bg: #e9edf0;
+      --surface: #ffffff;
+      --ink: #172832;
+      --muted: #60727c;
+      --border: #cdd6db;
+      --primary: #172832;
+      --accent: #b64b2b;
+      --accent-soft: #f8eee9;
+      --ok-bg: #e7f1ed;
+      --ok-ink: #176148;
+      --warn-bg: #fff2d8;
+      --warn-ink: #885b0b;
+      --err-bg: #f9e8e5;
+      --err-ink: #a52c26;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 42px;
+    }
+
+    header {
+      min-height: 66px;
+      padding: 12px clamp(16px, 3vw, 38px);
+      background: #152630;
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 3px 14px #12232b18;
+    }
+
+    .header-left {
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .vectra-logo {
+      width: 34px;
+      height: 34px;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      min-width: 0;
+    }
+
+    header h1 {
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: min(60vw, 470px);
+    }
+
+    header span.brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a7b7bd;
+    }
+
+    header span.ver {
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #d1d9dd;
+      border-color: #51636c;
+      padding: 4px 7px;
+    }
+
+    .btn-back {
+      background: transparent;
+      border: 1px solid #62737b;
+      padding: 8px 11px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      padding: clamp(14px, 2.5vw, 28px);
+    }
+
+    /* MENÚ PRINCIPAL */
+
+    #view-menu {
+      display: none;
+    }
+
+    #view-menu.active {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    #view-menu > .hero-card {
+      grid-column: span 4;
+      margin: 0;
+      min-height: 205px;
+    }
+
+    #view-menu > .menu-grid-2,
+    #view-menu > .roadmap-list,
+    #view-menu > .section-label {
+      grid-column: 1 / -1;
+    }
+
+    #view-menu > .menu-grid-2 {
+      margin: 0;
+    }
+
+    #view-menu > .section-label {
+      margin: 10px 0 -7px;
+    }
+
+    .hero-card {
+      position: relative;
+      align-items: flex-start;
+      background: #203540;
+      border: 1px solid #304753;
+      border-left: 0;
+      border-top: 3px solid var(--accent);
+      padding: 22px;
+      overflow: hidden;
+      transition: background 0.16s, transform 0.16s;
+    }
+
+    .hero-card:hover {
+      background: #2b414d;
+      transform: translateY(-2px);
+    }
+
+    .hero-card .hc-kicker {
+      font-size: 10px;
+      letter-spacing: 0.13em;
+      color: #e7ad93;
+      margin-bottom: 15px;
+    }
+
+    .hero-card .hc-title {
+      font-size: 22px;
+      letter-spacing: -0.035em;
+      margin-bottom: 8px;
+    }
+
+    .hero-card .hc-desc {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #c4d1d7;
+      max-width: 250px;
+    }
+
+    .hero-icon {
+      position: absolute;
+      right: 15px;
+      bottom: 14px;
+      width: 64px;
+      height: 64px;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+
+    .menu-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tool-tile {
+      min-height: 128px;
+      padding: 19px 21px;
+      border: 1px solid var(--border);
+      border-top: 0;
+      border-left: 3px solid var(--accent);
+      box-shadow: 0 2px 7px #17283208;
+      transition: background 0.16s, transform 0.16s;
+    }
+
+    .tool-tile:hover {
+      background: #f8fafb;
+      transform: translateY(-1px);
+    }
+
+    .tt-icon {
+      width: 27px;
+      height: 27px;
+      margin-bottom: 12px;
+    }
+
+    .tt-title {
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .tt-sub {
+      font-size: 12px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #566a74;
+    }
+
+    .roadmap-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--border);
+    }
+
+    .roadmap-item {
+      min-width: 0;
+      padding: 15px 18px;
+      border-bottom: 0;
+    }
+
+    .roadmap-item + .roadmap-item {
+      border-left: 1px solid var(--border);
+    }
+
+    .ri-dot {
+      background: #8b9aa2;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .ri-badge {
+      white-space: nowrap;
+      border-radius: 2px;
+      background: #e9edf0;
+    }
+
+    /* PANELES DE TRABAJO */
+
+    .box,
+    .diagram-wrap {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 2px 8px #17283208;
+      margin-bottom: 16px;
+    }
+
+    .box-title {
+      background: #f3f6f7;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 17px;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 0.015em;
+      gap: 12px;
+    }
+
+    .box-title > span:last-child:not(:first-child) {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: #566c77;
+    }
+
+    .box-body {
+      padding: 18px;
+    }
+
+    /* FORMULARIOS */
+
+    .field {
+      min-width: 0;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 650;
+      color: #50636d;
+      margin-bottom: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .field input,
+    .field select,
+    .load-table input,
+    .custom-row input {
+      min-height: 39px;
+      border: 1px solid #bdcbd2;
+      border-radius: 3px;
+      background: #ffffff;
+      color: var(--ink);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .load-table input:focus,
+    .custom-row input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px #b64b2b20;
+    }
+
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+    }
+
+    .grid-2,
+    .grid-3 {
+      gap: 12px;
+    }
+
+    .mat-switch {
+      border-color: #b8c7ce;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .mat-switch button {
+      min-height: 40px;
+      font-size: 12px;
+    }
+
+    .mat-switch button.active {
+      background: #203540;
+    }
+
+    /* HERRAMIENTAS */
+
+    .tool-bar {
+      gap: 7px;
+    }
+
+    .t-btn {
+      padding: 11px 5px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .t-btn.active,
+    .seg-btn.active {
+      background: #203540;
+    }
+
+    .preset-bar {
+      gap: 7px;
+      margin: 12px 0;
+    }
+
+    .p-btn,
+    .seg-btn,
+    .btn-small,
+    .modal-close {
+      border-radius: 3px;
+      min-height: 32px;
+    }
+
+    .p-btn {
+      background: #f4f6f7;
+      padding: 7px 10px;
+    }
+
+    .seg-btn {
+      padding: 7px 10px;
+    }
+
+    .view-controls {
+      margin: 12px 0;
+    }
+
+    .canvas-hint {
+      font-size: 12px;
+      line-height: 1.55;
+      background: #f1f5f6;
+      border-left: 3px solid #8399a3;
+      padding: 9px 12px;
+      margin: 12px 0;
+    }
+
+    .legend-bar {
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 12px;
+    }
+
+    #frame-svg {
+      background-color: #fcfdfd;
+      border-color: #c4d1d7;
+    }
+
+    .profile-picker-bar {
+      background: #f5f7f8;
+      padding: 13px;
+      border-radius: 3px;
+    }
+
+    .btn-pick {
+      min-height: 36px;
+      border-radius: 3px;
+      background: #203540;
+      padding: 8px 14px;
+    }
+
+    /* BOTONES PRINCIPALES */
+
+    .btn-calc {
+      min-height: 46px;
+      background: var(--accent);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.015em;
+      border-radius: 3px;
+      margin-top: 10px;
+      transition: background 0.15s;
+    }
+
+    .btn-calc:hover {
+      background: #963d22;
+    }
+
+    .btn-calc:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #d99874;
+      outline-offset: 2px;
+    }
+
+    .btn-small {
+      padding: 6px 10px;
+    }
+
+    /* TABLAS Y RESULTADOS */
+
+    .data-table,
+    .res-table,
+    .load-table {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table th,
+    .load-table th {
+      background: #edf2f4 !important;
+      font-size: 10px !important;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #536771 !important;
+    }
+
+    .data-table td,
+    .data-table th {
+      padding: 10px 9px !important;
+    }
+
+    .res-table td {
+      padding: 12px 17px;
+    }
+
+    .res-table tr:nth-child(even) {
+      background: #f8fafb;
+    }
+
+    .res-table td.val {
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .verdict {
+      padding: 13px 17px;
+      border-left: 4px solid currentColor;
+      font-size: 12px;
+    }
+
+    /* GRÁFICAS Y MEMORIAS */
+
+    .diagram-wrap {
+      padding: 15px;
+    }
+
+    .chart-caption {
+      font-size: 11px;
+      letter-spacing: 0.025em;
+      margin: 12px 0 7px;
+    }
+
+    .mem-section {
+      background: #fafcfc;
+      border-color: #d6e0e4;
+      border-left-color: #607c89;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .mem-head h3 {
+      font-size: 13px;
+    }
+
+    .mem-formula {
+      overflow-wrap: anywhere;
+      line-height: 1.6;
+    }
+
+    /* MODALES */
+
+    .modal-backdrop {
+      background: #0e1b23b8;
+    }
+
+    .modal-sheet {
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 -8px 30px #07121933;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+    }
+
+    .modal-body {
+      padding: 16px 20px 24px;
+      overflow-x: auto;
+    }
+
+    .legal {
+      font-size: 10px;
+      letter-spacing: 0.025em;
+      margin-top: 24px;
+      color: #657781;
+    }
+
+    /* ESCRITORIO */
+
+    @media (min-width: 850px) {
+      .view.active:not(#view-menu) {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .modal-backdrop {
+        align-items: center;
+      }
+
+      .modal-sheet {
+        max-height: 82vh;
+        border: 1px solid #7c8c94;
+        border-top: 4px solid var(--accent);
+        border-radius: 4px;
+      }
+    }
+
+    /* TABLET Y MÓVIL */
+
+    @media (max-width: 720px) {
+      #view-menu > .hero-card {
+        grid-column: 1 / -1;
+        min-height: 140px;
+      }
+
+      .hero-card {
+        padding: 17px 19px;
+      }
+
+      .hero-card .hc-kicker {
+        margin-bottom: 7px;
+      }
+
+      .hero-card .hc-title {
+        font-size: 20px;
+      }
+
+      .hero-card .hc-desc {
+        max-width: 75%;
+      }
+
+      .hero-icon {
+        width: 55px;
+        height: 55px;
+        opacity: 0.45;
+      }
+
+      .wrap {
+        padding: 13px;
+      }
+
+      .box-body {
+        padding: 13px;
+      }
+
+      .box-title {
+        padding: 11px 13px;
+      }
+
+      .res-table td {
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      header {
+        padding: 10px 12px;
+        gap: 7px;
+      }
+
+      .header-left {
+        gap: 8px;
+      }
+
+      .vectra-logo {
+        width: 27px;
+        height: 27px;
+      }
+
+      header h1 {
+        font-size: 14px;
+        max-width: 43vw;
+      }
+
+      .btn-back {
+        font-size: 11px;
+        padding: 6px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .menu-grid-2 {
+        gap: 9px;
+      }
+
+      .tool-tile {
+        padding: 13px;
+        min-height: 120px;
+      }
+
+      .roadmap-list {
+        grid-template-columns: 1fr;
+      }
+
+      .roadmap-item + .roadmap-item {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .grid-3 {
+        gap: 6px;
+      }
+
+      .grid-3 .field label {
+        font-size: 10px;
+      }
+
+      .grid-3 input,
+      .grid-3 select {
+        padding: 7px 5px;
+        font-size: 12px;
+      }
+
+      .tool-bar {
+        gap: 4px;
+      }
+
+      .t-btn {
+        font-size: 11px;
+      }
+
+      .box-title {
+        flex-wrap: wrap;
+      }
+
+      .data-table {
+        font-size: 11px !important;
+      }
+
+      .data-table td,
+      .data-table th {
+        padding: 7px 4px !important;
+      }
+
+      .res-table td {
+        font-size: 12px;
+      }
+
+      .modal-body {
+        padding: 10px 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-card,
+      .tool-tile {
+        transition: none;
+      }
+    }
+  </style>
 </head>
-<body>
 
 <header>
   <div class="header-left">
